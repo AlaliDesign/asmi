@@ -7,992 +7,737 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="أسماء الله الحسنى">
-    <meta name="theme-color" content="#0b0e24">
-    <title>أسماءُ اللهِ الحُسنى - عجلة التدبر التفاعلية</title>
-
-    <!-- خطوط جوجل العربية مع بدائل محلية مضمونة العمل بدون إنترنت -->
+    <meta name="theme-color" content="#0b1026">
+    <title>أسماءُ اللهِ الحُسنى - العلالي للبرمجة</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-
-    <!-- تحميل Tailwind CSS للتنسيق المتجاوب -->
     <script src="https://cdn.tailwindcss.com"></script>
-
     <style>
-        /* تنسيقات أساسية ذاتية لضمان العمل المثالي حتى بدون اتصال بالإنترنت */
         :root {
-            --font-amiri: 'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Times New Roman', serif;
-            --font-tajawal: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+            --font-amiri: 'Amiri', 'Traditional Arabic', serif;
+            --font-tajawal: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
         }
-
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html, body {
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            width: 100%;
-            background: radial-gradient(circle at 50% 35%, #1e224d 0%, #10132e 55%, #070918 100%);
-            color: #f8fafc;
-            font-family: var(--font-tajawal);
-            overflow-x: hidden;
-            user-select: none;
+            margin: 0; padding: 0; min-height: 100vh; width: 100%;
+            background: radial-gradient(circle at 50% 35%, #161d3d 0%, #0f1530 55%, #0b1026 100%);
+            color: #f8fafc; font-family: var(--font-tajawal);
+            overflow-x: hidden; user-select: none;
         }
-
-        .font-amiri {
-            font-family: var(--font-amiri);
-        }
-
-        /* خلفية النجوم المتلألئة */
-        #starfield {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
+        .font-amiri { font-family: var(--font-amiri); }
+        #starfield { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
         .star {
-            position: absolute;
-            background: #fffbeb;
-            border-radius: 50%;
-            animation: twinkle var(--duration, 4s) ease-in-out infinite;
-            opacity: 0.4;
+            position: absolute; background: #fffbeb; border-radius: 50%;
+            animation: twinkle var(--d, 4s) ease-in-out infinite; opacity: 0.4;
         }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(0.85); }
-            50% { opacity: 0.9; transform: scale(1.2); }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.85); } 50% { opacity: 0.9; transform: scale(1.2); } }
+        .gold-title-glow { color: #fffbeb; text-shadow: 0 2px 16px rgba(245, 208, 97, 0.55); }
+        .gold-text-glow { color: #f5d061; text-shadow: 0 0 14px rgba(245, 208, 97, 0.85), 0 0 32px rgba(212, 175, 55, 0.6); }
+        .brand-badge {
+            position: fixed; top: 14px; left: 14px; z-index: 40;
+            background: rgba(15, 21, 51, 0.85); backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 12px rgba(212, 175, 55, 0.2);
         }
-
-        /* توهج ذهبي للعناوين والاسم المختار */
-        .gold-title-glow {
-            color: #fffbeb;
-            text-shadow: 0 2px 15px rgba(251, 191, 36, 0.5);
-        }
-
-        .gold-text-glow {
-            color: #fef08a;
-            text-shadow: 0 0 14px rgba(251, 191, 36, 0.8), 0 0 32px rgba(245, 158, 11, 0.55);
-        }
-
-        /* حاوية العجلة الدائرية المتجاوبة */
-        .wheel-wrapper {
-            position: relative;
-            width: 92vw;
-            max-width: 510px;
-            aspect-ratio: 1 / 1;
-            margin: 0 auto;
-        }
-
-        /* تنسيق نصوص الأسماء داخل العجلة */
-        .name-node {
-            cursor: pointer;
-            transition: opacity 0.2s ease;
-        }
-
-        .name-node text {
-            font-family: var(--font-amiri);
-            fill: #cbd5e1;
-            transition: fill 0.25s ease, filter 0.25s ease;
-        }
-
-        .name-node:hover text {
-            fill: #fde047;
-            filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.9));
-        }
-
+        .wheel-wrapper { position: relative; width: 92vw; max-width: 480px; aspect-ratio: 1 / 1; margin: 0 auto; }
+        .name-node { cursor: pointer; }
+        .name-node text { font-family: var(--font-amiri); fill: #cbd5e1; transition: fill 0.25s ease, filter 0.25s ease; }
+        .name-node:hover text { fill: #f5d061; filter: drop-shadow(0 0 6px rgba(245, 208, 97, 0.9)); }
         .name-node.active text {
-            fill: #fef08a;
-            font-weight: 700;
-            filter: drop-shadow(0 0 7px rgba(251, 191, 36, 1)) drop-shadow(0 0 14px rgba(245, 158, 11, 0.95));
+            fill: #f5d061; font-weight: 700;
+            filter: drop-shadow(0 0 8px rgba(245, 208, 97, 1)) drop-shadow(0 0 16px rgba(212, 175, 55, 0.95));
         }
-
-        /* المؤشر الذهبي المضيء */
-        #golden-pointer {
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-            transform-origin: 500px 500px;
-            pointer-events: none;
+        #golden-pointer { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 500px 500px; pointer-events: none; }
+        #golden-pointer.spinning { transition: transform 2.4s cubic-bezier(0.15, 0.85, 0.25, 1); }
+        @keyframes quranGlow { 0%, 100% { filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5)); } 50% { filter: drop-shadow(0 0 18px rgba(245, 208, 97, 0.9)); } }
+        #center-quran-btn { cursor: pointer; animation: quranGlow 3.5s ease-in-out infinite; }
+        @keyframes speakPulse {
+            0% { box-shadow: 0 0 0 0 rgba(245, 208, 97, 0.75); }
+            70% { box-shadow: 0 0 0 12px rgba(245, 208, 97, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 208, 97, 0); }
         }
-
-        #golden-pointer.spinning {
-            transition: transform 2.4s cubic-bezier(0.15, 0.85, 0.25, 1);
-        }
-
-        /* نبض لطيف للمصحف الشريف في المنتصف */
-        @keyframes quranGlow {
-            0%, 100% { filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.45)); }
-            50% { filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.85)); }
-        }
-
-        #center-quran-btn {
-            cursor: pointer;
-            animation: quranGlow 3.5s ease-in-out infinite;
-        }
-
-        /* شريط تمرير أنيق لنتائج البحث */
-        ::-webkit-scrollbar {
-            width: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.5);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(251, 191, 36, 0.4);
-            border-radius: 9999px;
-        }
+        .speaking-active { animation: speakPulse 1.1s infinite; background-color: rgba(212, 175, 55, 0.35) !important; border-color: #f5d061 !important; color: #fffbeb !important; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(11, 16, 38, 0.6); }
+        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 9999px; }
     </style>
 </head>
-<body class="flex flex-col items-center justify-between py-3 px-3 sm:py-5 sm:px-6">
-
-    <!-- خلفية النجوم -->
+<body class="flex flex-col items-center justify-between pt-14 sm:pt-5 pb-4 px-3 sm:px-6">
+    <!-- خلفية النجوم المتلألئة -->
     <div id="starfield"></div>
+
+    <!-- شارة التوقيع في أعلى يسار الصفحة -->
+    <div class="brand-badge px-3 py-1 rounded-full flex items-center gap-1.5">
+        <span class="text-[#f5d061] text-xs">✦</span>
+        <span class="font-amiri text-sm sm:text-base font-bold text-[#f5d061] gold-title-glow tracking-wide">العلالي للبرمجة</span>
+    </div>
 
     <!-- الشريط العلوي والعنوان -->
     <header class="relative z-20 w-full max-w-xl flex flex-col items-center text-center">
-        <!-- شريط الأدوات العلوي -->
-        <nav class="w-full flex items-center justify-between gap-2 mb-3 px-1">
-            <!-- مجموعة أزرار: الصوت، ملء الشاشة، تثبيت -->
+        <nav class="w-full flex flex-wrap items-center justify-center sm:justify-between gap-1.5 mb-2.5 px-1">
             <div class="flex items-center gap-1.5">
-                <button id="sound-toggle" type="button" title="الصوت"
-                    class="flex items-center justify-center p-2 rounded-full bg-white/5 hover:bg-white/10 border border-amber-400/30 text-amber-200 text-xs transition active:scale-95">
-                    <span id="sound-icon">🔊</span>
+                <button id="sound-toggle" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-[#d4af37]/40 text-[#f5d061] text-xs font-medium transition active:scale-95">
+                    <span id="sound-icon">🔊</span><span id="sound-label">الصوت: مفعّل</span>
                 </button>
-
-                <button id="fullscreen-toggle" type="button" title="ملء الشاشة"
-                    class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-amber-400/30 text-amber-200 text-xs transition active:scale-95">
-                    <svg id="fs-enter-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
-                    </svg>
-                    <svg id="fs-exit-icon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4H4m5 5L3 3m12 6h5V4m-5 5l6-6M9 15v5H4m5-5l-6 6m12-6h5v5m-5-5l6 6"/>
-                    </svg>
+                <button id="fullscreen-toggle" type="button" title="ملء الشاشة" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-[#d4af37]/40 text-[#f5d061] text-xs transition active:scale-95">
+                    <svg id="fs-enter-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                    <svg id="fs-exit-icon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4H4m5 5L3 3m12 6h5V4m-5 5l6-6M9 15v5H4m5-5l-6 6m12-6h5v5m-5-5l6 6"/></svg>
                     <span class="hidden sm:inline">ملء الشاشة</span>
                 </button>
-
-                <button id="install-guide-btn" type="button" title="تثبيت التطبيق على الجوال"
-                    class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs transition active:scale-95">
-                    <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                    </svg>
-                    <span>تثبيت</span>
+                <button id="install-guide-btn" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-[#d4af37]/20 border border-[#d4af37]/40 text-[#f5d061] text-xs transition active:scale-95">
+                    <span>📲</span><span>تثبيت</span>
                 </button>
             </div>
-
-            <!-- زر البحث السريع وزر التدبر -->
             <div class="flex items-center gap-1.5">
-                <button id="open-search-btn" type="button" title="بحث سريع"
-                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-amber-400/30 text-amber-200 text-xs transition active:scale-95">
-                    <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                    <span>بحث</span>
+                <button id="open-search-btn" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-[#d4af37]/40 text-[#f5d061] text-xs transition active:scale-95">
+                    <span>🔍</span><span>بحث</span>
                 </button>
-
-                <button id="random-btn" type="button" title="تدبر اسم عشوائي"
-                    class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-600/90 to-yellow-600/90 hover:from-amber-500 hover:to-yellow-500 border border-amber-300/60 text-white text-xs font-bold shadow-lg shadow-amber-900/40 transition active:scale-95">
-                    <span>✨</span>
-                    <span>تدبّر</span>
+                <button id="random-btn" type="button" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#b8860b] to-[#d4af37] hover:from-[#d4af37] hover:to-[#f5d061] text-[#0b1026] text-xs font-extrabold shadow-lg transition active:scale-95">
+                    <span>✨</span><span>تدبّر</span>
                 </button>
             </div>
         </nav>
 
-        <!-- العنوان الرئيسي والحديث الشريف -->
-        <h1 class="font-amiri text-3xl sm:text-5xl font-bold gold-title-glow tracking-wide mb-1">
-            أسماءُ اللهِ الحُسنى
-        </h1>
-        <p class="font-amiri text-xs sm:text-base text-slate-300/90 max-w-md leading-relaxed px-2">
-            «إنَّ للهِ تِسعةً وتِسعينَ اسمًا، مَن أحصاها دَخَلَ الجَنَّةَ» <span class="text-amber-300/85">متفق عليه</span>
+        <h1 class="font-amiri text-3xl sm:text-5xl font-bold gold-title-glow tracking-wide mb-0.5">أسماءُ اللهِ الحُسنى</h1>
+        <p class="font-amiri text-xs sm:text-base text-slate-300/95 max-w-md px-2">
+            «إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ» <span class="text-[#f5d061]">متفق عليه</span>
         </p>
     </header>
 
-    <!-- العجلة الفلكية الدائرية في المنتصف -->
+    <!-- العجلة الفلكية الدائرية -->
     <main class="relative z-10 w-full flex flex-col items-center justify-center my-1">
         <div id="wheel-container" class="wheel-wrapper">
-            <svg id="asma-wheel-svg" viewBox="0 0 1000 1000" class="w-full h-full drop-shadow-[0_0_30px_rgba(245,158,11,0.16)]">
+            <svg id="asma-wheel-svg" viewBox="0 0 1000 1000" class="w-full h-full drop-shadow-[0_0_32px_rgba(212,175,55,0.18)]">
                 <defs>
-                    <!-- تدرج الإطار الذهبي -->
                     <linearGradient id="goldBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#fde68a"/>
-                        <stop offset="50%" stop-color="#d97706"/>
-                        <stop offset="100%" stop-color="#fef08a"/>
+                        <stop offset="0%" stop-color="#f5d061"/><stop offset="50%" stop-color="#d4af37"/><stop offset="100%" stop-color="#fef08a"/>
                     </linearGradient>
-
-                    <!-- تدرج خلفية العجلة الداكنة -->
                     <radialGradient id="wheelBgGrad" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#191d42"/>
-                        <stop offset="70%" stop-color="#111432"/>
-                        <stop offset="100%" stop-color="#0b0d24"/>
+                        <stop offset="0%" stop-color="#1a234a"/><stop offset="70%" stop-color="#101736"/><stop offset="100%" stop-color="#0b1026"/>
                     </radialGradient>
-
-                    <!-- تدرج شعاع المؤشر الذهبي -->
                     <linearGradient id="pointerGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-                        <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.95"/>
-                        <stop offset="65%" stop-color="#fde68a" stop-opacity="0.95"/>
-                        <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+                        <stop offset="0%" stop-color="#d4af37" stop-opacity="0.95"/><stop offset="65%" stop-color="#f5d061" stop-opacity="0.95"/><stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
                     </linearGradient>
-
-                    <!-- تدرج غلاف المصحف الشريف -->
                     <linearGradient id="quranCoverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#14532d"/>
-                        <stop offset="50%" stop-color="#064e3b"/>
-                        <stop offset="100%" stop-color="#022c22"/>
+                        <stop offset="0%" stop-color="#14532d"/><stop offset="50%" stop-color="#064e3b"/><stop offset="100%" stop-color="#022c22"/>
                     </linearGradient>
-
-                    <!-- تدرج صفحات المصحف العاجية -->
                     <linearGradient id="quranPagesGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#fef3c7"/>
-                        <stop offset="48%" stop-color="#fffbeb"/>
-                        <stop offset="50%" stop-color="#d97706"/>
-                        <stop offset="52%" stop-color="#fffbeb"/>
-                        <stop offset="100%" stop-color="#fde68a"/>
+                        <stop offset="0%" stop-color="#fef3c7"/><stop offset="48%" stop-color="#fffbeb"/><stop offset="50%" stop-color="#d4af37"/><stop offset="52%" stop-color="#fffbeb"/><stop offset="100%" stop-color="#fde68a"/>
                     </linearGradient>
-
-                    <!-- توهج المؤشر -->
                     <filter id="pointerGlow" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="5" result="blur"/>
-                        <feMerge>
-                            <feMergeNode in="blur"/>
-                            <feMergeNode in="SourceGraphic"/>
-                        </feMerge>
+                        <feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
                     </filter>
                 </defs>
+                <circle cx="500" cy="500" r="485" fill="url(#wheelBgGrad)" stroke="url(#goldBorderGrad)" stroke-width="4.5"/>
+                <circle cx="500" cy="500" r="475" fill="none" stroke="#f5d061" stroke-opacity="0.25" stroke-width="1.2"/>
+                <circle cx="500" cy="500" r="395" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <circle cx="500" cy="500" r="310" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <circle cx="500" cy="500" r="225" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <circle cx="500" cy="500" r="138" fill="#0b1026" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-opacity="0.8"/>
 
-                <!-- الدائرة الخلفية الكبرى للعجلة -->
-                <circle cx="500" cy="500" r="482" fill="url(#wheelBgGrad)" stroke="url(#goldBorderGrad)" stroke-width="5"/>
-                <circle cx="500" cy="500" r="472" fill="none" stroke="#fbbf24" stroke-opacity="0.25" stroke-width="1.5"/>
-
-                <!-- حلقات دائرية متحدة المركز للفصل البصري بين المدارات الـ 4 -->
-                <circle cx="500" cy="500" r="392" fill="none" stroke="#fbbf24" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="4 4"/>
-                <circle cx="500" cy="500" r="306" fill="none" stroke="#fbbf24" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="4 4"/>
-                <circle cx="500" cy="500" r="222" fill="none" stroke="#fbbf24" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="4 4"/>
-                <circle cx="500" cy="500" r="135" fill="#0d1029" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-opacity="0.75"/>
-
-                <!-- حاوية الأسماء الـ 99 -->
                 <g id="names-ring-group"></g>
 
-                <!-- المؤشر الذهبي المضيء -->
                 <g id="golden-pointer" filter="url(#pointerGlow)">
-                    <polygon id="pointer-beam" points="500,493 840,500 500,507" fill="url(#pointerGrad)" opacity="0.92"/>
-                    <line id="pointer-core" x1="500" y1="500" x2="845" y2="500" stroke="#fffbeb" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle id="pointer-tip" cx="845" cy="500" r="5" fill="#fef08a"/>
+                    <polygon id="pointer-beam" points="500,493 935,500 500,507" fill="url(#pointerGrad)" opacity="0.92"/>
+                    <line id="pointer-core" x1="500" y1="500" x2="940" y2="500" stroke="#fffbeb" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle id="pointer-tip" cx="940" cy="500" r="5" fill="#f5d061"/>
                 </g>
 
-                <!-- مركز العجلة: مصحف شريف مفتوح فوق كرسي المصحف (الرحل) -->
+                <!-- المصحف الشريف المفتوح على رحل ذهبي في المنتصف -->
                 <g id="center-quran-btn" role="button" aria-label="اختر اسماً عشوائياً للتدبر">
-                    <!-- هالة دائرية مزخرفة -->
-                    <circle cx="500" cy="500" r="72" fill="#131738" stroke="url(#goldBorderGrad)" stroke-opacity="0.65" stroke-width="2"/>
-                    <circle cx="500" cy="500" r="64" fill="none" stroke="#fde047" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 3"/>
-
-                    <!-- أشعة نور سماوية أعلى المصحف -->
-                    <path d="M500 442 L500 453 M480 448 L486 457 M520 448 L514 457" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-
-                    <!-- حامل المصحف الخشبي الذهبي (الرحل) -->
-                    <path d="M466 534 L500 515 L534 534 M474 538 L500 521 L526 538" stroke="url(#goldBorderGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-
-                    <!-- الغلاف الخارجي للمصحف -->
-                    <path d="M448 475 Q474 468 500 479 Q526 468 552 475 L552 522 Q526 515 500 526 Q474 515 448 522 Z"
-                          fill="url(#quranCoverGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
-
-                    <!-- صفحات المصحف الشريف المفتوحة -->
-                    <path d="M453 472 Q476 465 500 476 Q524 465 547 472 L547 517 Q524 510 500 521 Q476 510 453 517 Z"
-                          fill="url(#quranPagesGrad)" stroke="#d97706" stroke-width="1.2" stroke-linejoin="round"/>
-
-                    <!-- الفاصل الأوسط بين الصفحتين -->
+                    <circle cx="500" cy="500" r="74" fill="#121838" stroke="url(#goldBorderGrad)" stroke-opacity="0.7" stroke-width="2"/>
+                    <circle cx="500" cy="500" r="65" fill="none" stroke="#f5d061" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="3 3"/>
+                    <path d="M500 440 L500 452 M479 446 L485 456 M521 446 L515 456" stroke="#f5d061" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M465 535 L500 515 L535 535 M473 539 L500 521 L527 539" stroke="url(#goldBorderGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M447 475 Q474 467 500 479 Q526 467 553 475 L553 522 Q526 515 500 526 Q474 515 447 522 Z" fill="url(#quranCoverGrad)" stroke="url(#goldBorderGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M452 472 Q476 464 500 476 Q524 464 548 472 L548 517 Q524 510 500 521 Q476 510 452 517 Z" fill="url(#quranPagesGrad)" stroke="#d4af37" stroke-width="1.2" stroke-linejoin="round"/>
                     <line x1="500" y1="476" x2="500" y2="521" stroke="#b45309" stroke-width="1.5"/>
-
-                    <!-- زخرفة السطور داخل صفحتي المصحف -->
                     <g stroke="#b45309" stroke-opacity="0.65" stroke-width="1.4" stroke-linecap="round">
-                        <path d="M462 482 Q478 478 492 483"/>
-                        <path d="M462 490 Q478 486 492 491"/>
-                        <path d="M462 498 Q478 494 492 499"/>
-                        <path d="M462 506 Q478 502 492 507"/>
-                        <path d="M508 483 Q522 478 538 482"/>
-                        <path d="M508 491 Q522 486 538 490"/>
-                        <path d="M508 499 Q522 494 538 498"/>
-                        <path d="M508 507 Q522 502 538 506"/>
+                        <path d="M461 482 Q478 478 492 483"/><path d="M461 490 Q478 486 492 491"/><path d="M461 498 Q478 494 492 499"/><path d="M461 506 Q478 502 492 507"/>
+                        <path d="M508 483 Q522 478 539 482"/><path d="M508 491 Q522 486 539 490"/><path d="M508 499 Q522 494 539 498"/><path d="M508 507 Q522 502 539 506"/>
                     </g>
-
-                    <!-- شريط قراءة ذهبي -->
-                    <path d="M500 521 L496 536 L500 533 L504 536 Z" fill="#fbbf24"/>
+                    <path d="M500 521 L496 536 L500 533 L504 536 Z" fill="#f5d061"/>
                 </g>
             </svg>
         </div>
     </main>
 
-    <!-- القسم السفلي: الاسم المختار، المعنى والتدبر، والتذييل -->
+    <!-- البطاقة التفاعلية السفلية -->
     <footer class="relative z-20 w-full max-w-xl flex flex-col items-center text-center">
-        <!-- أزرار التنقل والاسم المختار الكبير -->
-        <div class="w-full flex items-center justify-center gap-4 sm:gap-8">
-            <button id="prev-btn" type="button" aria-label="الاسم السابق"
-                class="p-2.5 sm:p-3 rounded-full bg-white/5 hover:bg-amber-500/20 border border-amber-400/30 text-amber-200 transition active:scale-90 shadow-md">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                </svg>
+        <div class="w-full flex items-center justify-center gap-3 sm:gap-6">
+            <button id="prev-btn" type="button" aria-label="الاسم السابق" class="p-2.5 rounded-full bg-white/5 hover:bg-[#d4af37]/20 border border-[#d4af37]/40 text-[#f5d061] transition active:scale-90">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
 
-            <div class="min-w-[165px] sm:min-w-[220px] flex flex-col items-center">
-                <div id="selected-name-display" class="font-amiri text-4xl sm:text-5xl font-bold gold-text-glow leading-tight py-0.5">
-                    العَلِيُّ
+            <div class="min-w-[180px] sm:min-w-[250px] flex flex-col items-center">
+                <div class="flex items-center justify-center gap-2.5">
+                    <div id="selected-name-display" class="font-amiri text-4xl sm:text-5xl font-bold gold-text-glow leading-tight">اللهُ</div>
+                    <button id="speak-now-btn" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#d4af37]/15 hover:bg-[#d4af37]/30 border border-[#d4af37]/50 text-[#f5d061] text-xs font-bold transition active:scale-95">
+                        <span>🔊</span><span>استماع</span>
+                    </button>
                 </div>
-                <div id="selected-number-display" class="text-xs sm:text-sm font-semibold tracking-widest text-amber-200/80" dir="ltr">
-                    ٣٧ / ٩٩
-                </div>
+                <div id="selected-number-display" class="text-xs sm:text-sm font-semibold tracking-widest text-[#f5d061]/85 mt-0.5" dir="ltr">١ / ٩٩</div>
             </div>
 
-            <button id="next-btn" type="button" aria-label="الاسم التالي"
-                class="p-2.5 sm:p-3 rounded-full bg-white/5 hover:bg-amber-500/20 border border-amber-400/30 text-amber-200 transition active:scale-90 shadow-md">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                </svg>
+            <button id="next-btn" type="button" aria-label="الاسم التالي" class="p-2.5 rounded-full bg-white/5 hover:bg-[#d4af37]/20 border border-[#d4af37]/40 text-[#f5d061] transition active:scale-90">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             </button>
         </div>
 
-        <!-- بطاقة المعنى والتدبر القابلة للتوسيع -->
-        <div class="w-full bg-[#13173a]/85 backdrop-blur-md border border-amber-400/25 rounded-2xl p-3 sm:p-4 mt-2 shadow-xl text-right">
-            <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                    <span>✦</span>
-                    <span>المعنى والتدبر</span>
-                </span>
-                <button id="toggle-details-btn" type="button" class="text-xs text-amber-300 hover:text-amber-100 underline underline-offset-4 transition">
-                    عرض الدعاء والتعبد
+        <div class="w-full bg-[#111738]/90 backdrop-blur-md border border-[#d4af37]/30 rounded-2xl p-3 sm:p-4 mt-2 shadow-xl text-right">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-bold text-[#f5d061] flex items-center gap-1.5"><span>✦</span><span>مختصر المعنى</span></span>
+                <button id="open-deep-modal-btn" type="button" class="px-3 py-1 rounded-full bg-[#d4af37]/20 hover:bg-[#d4af37]/35 border border-[#d4af37]/50 text-[#f5d061] text-xs font-bold transition active:scale-95">
+                    📖 المعنى الموسّع
                 </button>
             </div>
-            <p id="selected-meaning" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                الذي علا بذاته وقدره وقهره فوق جميع خلقه، فلا يعلو عليه شيء، وله العلو المطلق من كل وجه.
-            </p>
-            <div id="extended-reflection" class="hidden mt-2.5 pt-2.5 border-t border-amber-400/15">
-                <p class="text-xs text-amber-200 font-semibold mb-1">فضل الدعاء والتعبد بهذا الاسم:</p>
-                <p id="selected-worship" class="text-xs text-slate-300 leading-relaxed">
-                    أن يترفع المؤمن عن سفاسف الأمور، ويتواضع لربه لعلمه بعلو الله المطلق، ويدعوه في سجوده: «سبحان ربي الأعلى».
-                </p>
-            </div>
-        </div>
-
-        <!-- التذييل أسفل الشاشة -->
-        <div class="mt-2.5">
-            <span class="font-amiri text-base sm:text-lg text-amber-200/85 gold-title-glow tracking-wider">
-                العلالي للبرمجة
-            </span>
+            <p id="selected-meaning" class="text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-3"></p>
         </div>
     </footer>
 
-    <!-- نافذة البحث السريع -->
-    <div id="search-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-14 p-4 bg-black/75 backdrop-blur-sm">
-        <div class="relative w-full max-w-md bg-[#121636] border border-amber-400/40 rounded-3xl p-4 sm:p-5 shadow-2xl text-right">
-            <div class="flex items-center justify-between mb-3">
-                <h2 class="font-amiri text-xl font-bold text-amber-200">البحث في أسماء الله الحسنى</h2>
-                <button id="close-search-modal" type="button" class="p-1.5 rounded-full bg-white/5 hover:bg-white/15 text-slate-300">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
+    <!-- إشعار عائم -->
+    <div id="toast-banner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#161d3d] border border-[#d4af37]/60 text-[#f5d061] text-xs font-medium shadow-2xl text-center max-w-[90vw]"></div>
+
+    <!-- نافذة المعنى الموسّع والشاهد والدعاء -->
+    <div id="deep-meaning-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg max-h-[88vh] flex flex-col bg-[#0f1533] border border-[#d4af37]/50 rounded-3xl p-4 sm:p-6 shadow-2xl text-right">
+            <div class="flex items-center justify-between pb-3 border-b border-[#d4af37]/25">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-name-badge" class="px-2.5 py-1 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/45 text-[#f5d061] text-xs font-bold" dir="ltr">١ / ٩٩</span>
+                    <h2 id="modal-name-title" class="font-amiri text-3xl sm:text-4xl font-bold gold-text-glow">اللهُ</h2>
+                    <button id="modal-speak-btn" type="button" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#d4af37]/20 hover:bg-[#d4af37]/35 border border-[#d4af37]/45 text-[#f5d061] text-xs font-bold transition active:scale-95">
+                        <span>🔊</span><span>نطق</span>
+                    </button>
+                </div>
+                <button id="close-deep-modal" type="button" class="p-1.5 rounded-full bg-white/5 hover:bg-white/15 text-slate-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
 
-            <div class="relative mb-3">
-                <input id="search-input" type="text" placeholder="اكتب الاسم أو رقمه (مثلاً: الرحمن، ٣٧)..."
-                    class="w-full bg-white/5 border border-amber-400/40 focus:border-amber-300 rounded-2xl py-2.5 px-4 pr-10 text-sm text-amber-50 placeholder-slate-400 focus:outline-none">
-                <svg class="w-4 h-4 text-amber-300/75 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
+            <div class="overflow-y-auto py-3.5 space-y-3 pr-1">
+                <section class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+                    <h3 class="text-xs sm:text-sm font-bold text-[#f5d061] mb-1">١) المعنى والتفسير الموسّع</h3>
+                    <p id="modal-meaning-full" class="text-sm text-slate-100 leading-loose"></p>
+                </section>
+                <section class="bg-[#d4af37]/10 rounded-2xl p-3.5 border border-[#d4af37]/30">
+                    <h3 class="text-xs sm:text-sm font-bold text-[#f5d061] mb-1">٢) الشاهد من القرآن الكريم</h3>
+                    <p id="modal-quran-full" class="font-amiri text-base sm:text-lg text-amber-100 leading-loose"></p>
+                </section>
+                <section class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+                    <h3 class="text-xs sm:text-sm font-bold text-[#f5d061] mb-1">٣) أثر الإيمان بالاسم وكيفية الدعاء به</h3>
+                    <p id="modal-worship-full" class="text-sm text-slate-200 leading-loose"></p>
+                </section>
             </div>
 
+            <div class="pt-3 border-t border-[#d4af37]/25 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="modal-prev-btn" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-[#d4af37]/20 border border-[#d4af37]/35 text-[#f5d061] text-xs font-bold">→ السابق</button>
+                    <button id="modal-next-btn" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-[#d4af37]/20 border border-[#d4af37]/35 text-[#f5d061] text-xs font-bold">التالي ←</button>
+                </div>
+                <button id="copy-reflection-btn" type="button" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#b8860b] to-[#d4af37] hover:from-[#d4af37] hover:to-[#f5d061] text-[#0b1026] text-xs font-extrabold shadow-lg active:scale-95">
+                    <span>📋</span><span>نسخ للمشاركة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة البحث السريع -->
+    <div id="search-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-14 p-4 bg-black/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-md bg-[#0f1533] border border-[#d4af37]/45 rounded-3xl p-4 sm:p-5 shadow-2xl text-right">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-amiri text-xl font-bold text-[#f5d061]">البحث في الأسماء ومعانيها</h2>
+                <button id="close-search-modal" type="button" class="p-1.5 rounded-full bg-white/5 hover:bg-white/15 text-slate-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <input id="search-input" type="text" placeholder="ابحث بالاسم أو المعنى أو الرقم (مثلاً: الرزاق، المغفرة)..."
+                class="w-full bg-white/5 border border-[#d4af37]/45 focus:border-[#f5d061] rounded-2xl py-2.5 px-4 text-sm text-amber-50 placeholder-slate-400 focus:outline-none mb-3">
             <div id="search-results" class="max-h-64 overflow-y-auto divide-y divide-white/10 rounded-xl bg-white/5"></div>
         </div>
     </div>
 
-    <!-- نافذة إرشادات التثبيت على الجوال -->
+    <!-- نافذة التثبيت على الجوال (PWA) -->
     <div id="install-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="relative w-full max-w-md bg-[#121636] border border-amber-400/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-right">
-            <button id="close-install-modal" type="button" aria-label="إغلاق"
-                class="absolute top-4 left-4 p-1.5 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
+        <div class="relative w-full max-w-md bg-[#0f1533] border border-[#d4af37]/45 rounded-3xl p-5 shadow-2xl text-right">
+            <button id="close-install-modal" type="button" class="absolute top-4 left-4 p-1.5 rounded-full bg-white/5 hover:bg-white/15 text-slate-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
-
             <div class="flex items-center gap-2.5 mb-3">
-                <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                    </svg>
-                </div>
+                <div class="w-10 h-10 rounded-2xl bg-[#d4af37]/20 border border-[#d4af37]/40 flex items-center justify-center text-xl">📲</div>
                 <div>
-                    <h2 class="font-amiri text-xl font-bold text-amber-200">تثبيت التطبيق على الجوال</h2>
+                    <h2 class="font-amiri text-xl font-bold text-[#f5d061]">تثبيت التطبيق على الجوال</h2>
                     <p class="text-xs text-slate-400">ليعمل بملء الشاشة كأيقونة مستقلة</p>
                 </div>
             </div>
-
-            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white/5 border border-white/10 mb-4">
-                <button id="tab-android" type="button"
-                    class="py-1.5 px-3 rounded-lg text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/40 transition">
-                    🤖 أندرويد (Chrome)
-                </button>
-                <button id="tab-ios" type="button"
-                    class="py-1.5 px-3 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition">
-                    🍎 آيفون (Safari)
-                </button>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white/5 border border-white/10 mb-3">
+                <button id="tab-android" type="button" class="py-1.5 px-3 rounded-lg text-xs font-bold bg-[#d4af37]/25 text-[#f5d061] border border-[#d4af37]/45">🤖 أندرويد (Chrome)</button>
+                <button id="tab-ios" type="button" class="py-1.5 px-3 rounded-lg text-xs font-bold text-slate-400">🍎 آيفون (Safari)</button>
             </div>
-
-            <div id="steps-android" class="space-y-2.5 text-xs sm:text-sm text-slate-200">
-                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/5">
-                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center shrink-0 text-xs">١</span>
-                    <p>افتح الصفحة في متصفح <span class="text-amber-300 font-semibold">Google Chrome</span> على هاتفك.</p>
-                </div>
-                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/5">
-                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center shrink-0 text-xs">٢</span>
-                    <p>اضغط على قائمة النقاط الثلاث <span class="text-amber-300 font-bold">(⋮)</span> في أعلى المتصفح.</p>
-                </div>
-                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/5">
-                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center shrink-0 text-xs">٣</span>
-                    <p>اختر <span class="text-amber-300 font-semibold">«الإضافة إلى الشاشة الرئيسية»</span> ثم اضغط إضافة.</p>
-                </div>
+            <div id="steps-android" class="space-y-2 text-xs text-slate-200">
+                <p class="p-2.5 rounded-xl bg-white/5">١. افتح الرابط في متصفح <span class="text-[#f5d061] font-bold">Google Chrome</span>.</p>
+                <p class="p-2.5 rounded-xl bg-white/5">٢. اضغط على القائمة <span class="text-[#f5d061] font-bold">(⋮)</span> في أعلى المتصفح.</p>
+                <p class="p-2.5 rounded-xl bg-white/5">٣. اختر <span class="text-[#f5d061] font-bold">«الإضافة إلى الشاشة الرئيسية»</span>.</p>
             </div>
-
-            <div id="steps-ios" class="hidden space-y-2.5 text-xs sm:text-sm text-slate-200">
-                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/5">
-                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center shrink-0 text-xs">١</span>
-                    <p>افتح الصفحة في متصفح <span class="text-amber-300 font-semibold">Safari</span> على جهاز الآيفون.</p>
-                </div>
-                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/5">
-                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center shrink-0 text-xs">٢</span>
-                    <p>اضغط على أيقونة المشاركة <span class="text-amber-300 font-bold">(⬆️)</span> في أسفل المتصفح.</p>
-                </div>
-                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/5">
-                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center shrink-0 text-xs">٣</span>
-                    <p>مرر للأسفل واختر <span class="text-amber-300 font-semibold">«إضافة إلى الصفحة الرئيسية»</span>.</p>
-                </div>
+            <div id="steps-ios" class="hidden space-y-2 text-xs text-slate-200">
+                <p class="p-2.5 rounded-xl bg-white/5">١. افتح الرابط في متصفح <span class="text-[#f5d061] font-bold">Safari</span>.</p>
+                <p class="p-2.5 rounded-xl bg-white/5">٢. اضغط على أيقونة المشاركة <span class="text-[#f5d061] font-bold">(⬆️)</span> في الأسفل.</p>
+                <p class="p-2.5 rounded-xl bg-white/5">٣. اختر <span class="text-[#f5d061] font-bold">«إضافة إلى الصفحة الرئيسية»</span>.</p>
             </div>
-
-            <div id="fullscreen-notice" class="hidden mt-3 p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs text-center"></div>
-
-            <button id="done-install-btn" type="button"
-                class="w-full mt-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white text-sm font-bold shadow-lg transition">
-                حسناً، فهمت
-            </button>
+            <div id="fullscreen-notice" class="hidden mt-3 p-2 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/35 text-[#f5d061] text-xs text-center"></div>
+            <button id="done-install-btn" type="button" class="w-full mt-4 py-2.5 rounded-xl bg-gradient-to-r from-[#b8860b] to-[#d4af37] text-[#0b1026] text-sm font-extrabold">حسناً، فهمت</button>
         </div>
     </div>
 
     <script>
-        /**
-         * قاعدة بيانات أسماء الله الحسنى الـ 99 بالتشكيل الكامل، والمعاني، وفضل الدعاء والتعبد
-         */
-        const ASMA_ALLAH = [
-            { id: 1, name: "اللهُ", plain: "الله", meaning: "الاسم الأعظم الجامع لكل صفات الكمال والجلال، المألوه المعبود بحق وحده لا شريك له.", worship: "إخلاص العبادة والتوحيد له وحده، وكثرة ذكره في كل حال." },
-            { id: 2, name: "الرَّحْمَنُ", plain: "الرحمن", meaning: "ذو الرحمة الواسعة الشاملة التي وسعت كل شيء في الدنيا للمؤمن والكافر.", worship: "رجاء رحمة الله الواسعة والرحمة بخلق الله جميعاً." },
-            { id: 3, name: "الرَّحِيمُ", plain: "الرحيم", meaning: "الموصل رحمته الخاصة بعباده المؤمنين في الدنيا والآخرة.", worship: "التعرض لرحمات الله بالطاعة والاستغفار والإحسان للضعفاء." },
-            { id: 4, name: "المَلِكُ", plain: "الملك", meaning: "المتصرف في ملكه كيف يشاء، صاحب السلطان المطلق والملك التام.", worship: "الافتقار التام إليه وعدم التعلق بغيره من المخلوقين." },
-            { id: 5, name: "القُدُّوسُ", plain: "القدوس", meaning: "المنزَّه عن كل نقص وعيب، المطهَّر عن كل ما لا يليق بكماله وجلاله.", worship: "تطهير القلب من الشرك والرياء والحسد، وتسبيح الله وتقديسه." },
-            { id: 6, name: "السَّلَامُ", plain: "السلام", meaning: "السالم من كل عيب ونقص، ومانح السلام والأمان لعباده في الدنيا والآخرة.", worship: "سلامة الصدر للمسلمين وإفشاء السلام ونشر الطمأنينة." },
-            { id: 7, name: "المُؤْمِنُ", plain: "المؤمن", meaning: "المصدِّق لرسله بالآيات البينات، وواهب الأمن والأمان لعباده المؤمنين.", worship: "تحقيق الإيمان الصادق وتأمين الناس من الأذى والظلم." },
-            { id: 8, name: "المُهَيْمِنُ", plain: "المهيمن", meaning: "الرقيب الحافظ لكل شيء، المطلع على خفايا الصدور وأعمال العباد.", worship: "مراقبة الله في السر والعلن واستحضار اطلاعه الدائم." },
-            { id: 9, name: "العَزِيزُ", plain: "العزيز", meaning: "القوي الغالب الذي لا يُغلب، ذو العزة والمنعة والقهر.", worship: "الاعتزاز بالإسلام وطلب العزة من الله وحده دون سواه." },
-            { id: 10, name: "الجَبَّارُ", plain: "الجبار", meaning: "الذي يجبر كسر المنكسرين ويغني الفقراء، والعالي القاهر لخلقه.", worship: "اللجوء إليه عند الانكسار والضعف، وتجنب التكبر والتجبر على الخلق." },
-            { id: 11, name: "المُتَكَبِّرُ", plain: "المتكبر", meaning: "المتعالي عن صفات الخلق، المنفرد بالكبرياء والعظمة.", worship: "التواضع لله وللناس، فالكبرياء رداء الله وحده." },
-            { id: 12, name: "الخَالِقُ", plain: "الخالق", meaning: "الموجد للأشياء من العدم على غير مثال سابق.", worship: "التفكر في بديع خلق الله وشكره على نعمة الإيجاد." },
-            { id: 13, name: "البَارِئُ", plain: "البارئ", meaning: "الذي خلق الخلق بريئاً من التفاوت والنقص والخلل.", worship: "تأمل دقة الصنع الإلهي في النفس والكون." },
-            { id: 14, name: "المُصَوِّرُ", plain: "المصور", meaning: "الذي صوَّر جميع الموجودات ورتّبها وأعطى كل شيء صورته الخاصة.", worship: "شكر الله على حسن الصورة واستعمال الجوارح في طاعته." },
-            { id: 15, name: "الغَفَّارُ", plain: "الغفار", meaning: "كثير المغفرة لذنوب عباده مهما تكررت إذا تابوا وأنابوا.", worship: "المداومة على الاستغفار وعدم اليأس من روح الله." },
-            { id: 16, name: "القَهَّارُ", plain: "القهار", meaning: "الذي قهر جميع المخلوقات وخضعت له الرقاب وذلّت له الجبابرة.", worship: "مجاهدة النفس والهوى والخضوع لعظمة الله." },
-            { id: 17, name: "الوَهَّابُ", plain: "الوهاب", meaning: "كثير العطايا والهبات بغير عوض ولا سؤال.", worship: "سؤال الله من فضله الواسع والجود بما أنعم الله به." },
-            { id: 18, name: "الرَّزَّاقُ", plain: "الرزاق", meaning: "المتكفل بأرزاق جميع المخلوقات في البر والبحر.", worship: "التوكل على الله في طلب الرزق الحلال والقناعة بما قسم." },
-            { id: 19, name: "الفَتَّاحُ", plain: "الفتاح", meaning: "الذي يفتح أبواب الرزق والرحمة والهداية المغلقة، ويحكم بين عباده بالحق.", worship: "دعاء الله أن يفتح أبواب الخير والعلم والفرج." },
-            { id: 20, name: "العَلِيمُ", plain: "العليم", meaning: "الذي أحاط علمه بكل شيء ظاهراً وباطناً، ماضياً وحاضراً ومستقبلاً.", worship: "الخشية من الله والاستعانة بعلمه في الاستخارة والدعاء." },
-            { id: 21, name: "القَابِضُ", plain: "القابض", meaning: "الذي يقبض الأرواح والأرزاق والقلوب بحكمته وعدله.", worship: "الرضا بقضاء الله عند الضيق والالتجاء إليه." },
-            { id: 22, name: "البَاسِطُ", plain: "الباسط", meaning: "الذي يبسط الرزق والرحمة والسرور في قلوب عباده بفضله.", worship: "شكر الله عند السعة وبسط اليد بالخير والصدقة." },
-            { id: 23, name: "الخَافِضُ", plain: "الخافض", meaning: "الذي يخفض الجبابرة والمتكبرين وأعداء الدين.", worship: "الخوف من مكر الله والبعد عن الظلم والغرور." },
-            { id: 24, name: "الرَّافِعُ", plain: "الرافع", meaning: "الذي يرفع أولياءه بالطاعة والعلم والتقوى في الدنيا والآخرة.", worship: "طلب الرفعة عند الله بالتواضع والعلم النافع." },
-            { id: 25, name: "المُعِزُّ", plain: "المعز", meaning: "الذي يهب العزة لمن يشاء من عباده بطاعته ونصرة دينه.", worship: "التماس العزة في طاعة الله والتمسك بكتابه." },
-            { id: 26, name: "المُذِلُّ", plain: "المذل", meaning: "الذي يذل من عصاه وتكبر عن أمره.", worship: "التذلل لله وحده والاستعاذة به من ذل المعصية." },
-            { id: 27, name: "السَّمِيعُ", plain: "السميع", meaning: "الذي وسع سمعه جميع الأصوات في كل اللغات على تفنن الحاجات.", worship: "حفظ اللسان عن السوء وكثرة مناجاة الله ودعائه." },
-            { id: 28, name: "البَصِيرُ", plain: "البصير", meaning: "الذي يرى كل شيء وإن دقّ وصغر، لا يخفى عليه مثقال ذرة.", worship: "الحياء من الله أن يرانا حيث نهانا." },
-            { id: 29, name: "الحَكَمُ", plain: "الحكم", meaning: "الذي إليه الحكم في الدنيا والآخرة، ولا رادّ لقضائه.", worship: "التحاكم إلى شرع الله والرضا بأحكامه." },
-            { id: 30, name: "العَدْلُ", plain: "العدل", meaning: "المنزَّه عن الظلم والجور في أحكامه وأفعاله.", worship: "إقامة العدل في النفس والأهل والناس جميعاً." },
-            { id: 31, name: "اللَّطِيفُ", plain: "اللطيف", meaning: "البرّ بعباده، الذي يوصل إليهم الخير والفرج من حيث لا يحتسبون.", worship: "حسن الظن بالله عند الشدائد والرفق بالناس." },
-            { id: 32, name: "الخَبِيرُ", plain: "الخبير", meaning: "العالم ببواطن الأمور وخفاياها وحقائقها.", worship: "إصلاح السرائر والباطن كما يُصلح الظاهر." },
-            { id: 33, name: "الحَلِيمُ", plain: "الحليم", meaning: "الذي لا يعاجل العصاة بالعقوبة مع قدرته عليهم، بل يمهلهم ليتوبوا.", worship: "التحلي بالحلم والأناة وكظم الغيظ والعفو." },
-            { id: 34, name: "العَظِيمُ", plain: "العظيم", meaning: "الذي بلغ المنتهى في العظمة والجلال، فلا أعظم منه ولا أجلّ.", worship: "تعظيم شعائر الله وأوامره وذكره في الركوع: «سبحان ربي العظيم»." },
-            { id: 35, name: "الغَفُورُ", plain: "الغفور", meaning: "الذي يكثر منه الستر على عباده والتجاوز عن سيئاتهم.", worship: "كثرة الاستغفار والتماس أسباب المغفرة." },
-            { id: 36, name: "الشَّكُورُ", plain: "الشكور", meaning: "الذي يجازي على العمل القليل بالثواب الجزيل، ويشكر لعباده طاعتهم.", worship: "شكر الله بالقلب واللسان والجوارح وشكر الناس." },
-            { id: 37, name: "العَلِيُّ", plain: "العلي", meaning: "الذي علا بذاته وقدره وقهره فوق جميع خلقه، فلا يعلو عليه شيء، وله العلو المطلق من كل وجه.", worship: "أن يترفع المؤمن عن سفاسف الأمور، ويتواضع لربه لعلمه بعلو الله المطلق، ويدعوه في سجوده: «سبحان ربي الأعلى»." },
-            { id: 38, name: "الكَبِيرُ", plain: "الكبير", meaning: "الأكبر من كل شيء ذاتاً وقدراً وجلالاً.", worship: "استصغار كل ما سوى الله وتعظيمه بالتكبير في الصلاة والأذكار." },
-            { id: 39, name: "الحَفِيظُ", plain: "الحفيظ", meaning: "الذي يحفظ السماوات والأرض وما فيهما، ويحفظ عباده وأعمالهم.", worship: "حفظ أوامر الله وحدوده ليحفظك الله في دينك ودنياك." },
-            { id: 40, name: "المُقِيتُ", plain: "المقيت", meaning: "المقتدر الحفيظ، وموصل الأقوات والأرزاق إلى كل مخلوق.", worship: "الاعتماد على الله في قوام البدن والروح." },
-            { id: 41, name: "الحَسِيبُ", plain: "الحسيب", meaning: "الكافي عباده ما أهمّهم، والمحاسب لهم على أعمالهم.", worship: "التوكل على الله ومحاسبة النفس قبل الحساب." },
-            { id: 42, name: "الجَلِيلُ", plain: "الجليل", meaning: "الموصوف بصفات الجلال والعظمة والكبرياء.", worship: "إجلال الله وتوقيره في القلب واللسان." },
-            { id: 43, name: "الكَرِيمُ", plain: "الكريم", meaning: "الكثير الخير، الجواد المعطي الذي لا ينفد عطاؤه.", worship: "سؤال الله الكريم والكرم في الإنفاق والخلق." },
-            { id: 44, name: "الرَّقِيبُ", plain: "الرقيب", meaning: "المطلع على كل نفس بما كسبت، الذي لا يغيب عنه شيء.", worship: "استحضار رقابة الله الدائمة في الخلوات." },
-            { id: 45, name: "المُجِيبُ", plain: "المجيب", meaning: "الذي يجيب دعاء الداعين ويغيث الملهوفين إذا دعوه.", worship: "الإلحاح في الدعاء مع اليقين بالإجابة." },
-            { id: 46, name: "الوَاسِعُ", plain: "الواسع", meaning: "الذي وسع غناه ورحمته وعلمه كل شيء.", worship: "سعة الصدر والرجاء في فضل الله الذي لا تحدّه حدود." },
-            { id: 47, name: "الحَكِيمُ", plain: "الحكيم", meaning: "الذي يضع كل شيء في موضعه اللائق به، فلا عبث في خلقه ولا شرعه.", worship: "التسليم لحكمة الله في أقداره وأحكامه." },
-            { id: 48, name: "الوَدُودُ", plain: "الودود", meaning: "المحب لعباده الصالحين والمحبوب في قلوب أوليائه.", worship: "التقرب إلى الله بالنوافل والتودد إلى الخلق بالخير." },
-            { id: 49, name: "المَجِيدُ", plain: "المجيد", meaning: "واسع المجد والكرم، عظيم الشأن والصفات.", worship: "تمجيد الله والثناء عليه بما هو أهله." },
-            { id: 50, name: "البَاعِثُ", plain: "الباعث", meaning: "الذي يبعث الخلق من قبورهم للحساب والجزاء، ويبعث الرسل والهمم.", worship: "الاستعداد ليوم البعث بالعمل الصالح." },
-            { id: 51, name: "الشَّهِيدُ", plain: "الشهيد", meaning: "الحاضر المطلع على كل شيء، الشاهد على عباده بأعمالهم.", worship: "أداء الشهادة بالحق ومراقبة الله في كل عمل." },
-            { id: 52, name: "الحَقُّ", plain: "الحق", meaning: "الثابت الوجود الذي لا ريب فيه، وقوله ووعده ولقاؤه حق.", worship: "التزام الحق قولاً وعملاً ونصرته." },
-            { id: 53, name: "الوَكِيلُ", plain: "الوكيل", meaning: "الكفيل بأرزاق العباد ومصالحهم، الذي يُفوَّض إليه الأمر كله.", worship: "صدق التوكل على الله وتفويض الأمور إليه." },
-            { id: 54, name: "القَوِيُّ", plain: "القوي", meaning: "صاحب القوة الكاملة التامة الذي لا يعجزه شيء.", worship: "الاستعانة بقوة الله والتبرؤ من الحول والقوة." },
-            { id: 55, name: "المَتِينُ", plain: "المتين", meaning: "شديد القوة والثبات الذي لا يلحقه ضعف ولا تعب.", worship: "الثبات على الدين والحق مهما اشتدت الفتن." },
-            { id: 56, name: "الوَلِيُّ", plain: "الولي", meaning: "المتولي لأمور عباده المؤمنين بالنصرة والتأييد والهداية.", worship: "طلب ولاية الله بالإيمان والتقوى وموالاة المؤمنين." },
-            { id: 57, name: "الحَمِيدُ", plain: "الحميد", meaning: "المستحق للحمد والثناء في السراء والضراء على كل حال.", worship: "الإكثار من الحمد لله في كل نعمة وابتلاء." },
-            { id: 58, name: "المُحْصِي", plain: "المحصي", meaning: "الذي أحصى كل شيء بعلمه وعدّه عدّاً، فلا يفوته صغير ولا كبير.", worship: "الحذر من صغائر الذنوب والإكثار من صالح الأعمال." },
-            { id: 59, name: "المُبْدِئُ", plain: "المبدئ", meaning: "الذي ابتدأ خلق الأشياء وأنشاءها من العدم.", worship: "التأمل في بداية الخلق والقدرة الإلهية." },
-            { id: 60, name: "المُعِيدُ", plain: "المعيد", meaning: "الذي يعيد الخلق بعد الموت كما بدأهم أول مرة.", worship: "اليقين بالآخرة والإكثار من التوبة والعودة إلى الله." },
-            { id: 61, name: "المُحْيِي", plain: "المحيي", meaning: "واهب الحياة للأجساد والأرض الميتة، ومحيي القلوب بالإيمان.", worship: "إحياء القلب بالقرآن والذكر." },
-            { id: 62, name: "المُمِيتُ", plain: "المميت", meaning: "مقدر الموت على كل حي، لا رادّ لأمره إذا جاء الأجل.", worship: "تذكر الموت وقصر الأمل والاستعداد للقاء الله." },
-            { id: 63, name: "الحَيُّ", plain: "الحي", meaning: "ذو الحياة الكاملة الدائمة الأزلية الأبدية التي لا يعتريها موت ولا زوال.", worship: "التوكل على الحي الذي لا يموت ودعاؤه: «يا حي يا قيوم»." },
-            { id: 64, name: "القَيُّومُ", plain: "القيوم", meaning: "القائم بنفسه الغني عن خلقه، والمقيم لجميع المخلوقات والمدبر لها.", worship: "الاستغاثة برحمته في صلاح الشأن كله." },
-            { id: 65, name: "الوَاجِدُ", plain: "الواجد", meaning: "الغني الذي لا يفتقر إلى شيء، ولا يعوزه أمر أراده.", worship: "الاستغناء بالله عن الخلق." },
-            { id: 66, name: "المَاجِدُ", plain: "الماجد", meaning: "عظيم المجد والشرف والكرم والجلال.", worship: "التخلق بمكارم الأخلاق وتعظيم الله." },
-            { id: 67, name: "الوَاحِدُ", plain: "الواحد", meaning: "المتفرد في ذاته وصفاته وأفعاله، لا شريك له ولا نظير.", worship: "إفراد الله بالقصد والمحبة والتوكل." },
-            { id: 68, name: "الأَحَدُ", plain: "الأحد", meaning: "المنفرد بالكمال المطلق الذي لم يلد ولم يولد ولم يكن له كفواً أحد.", worship: "تحقيق التوحيد الخالص لله في كل عبادة." },
-            { id: 69, name: "الصَّمَدُ", plain: "الصمد", meaning: "السيد الذي تُقصد إليه الخلائق في جميع حوائجها، وهو غني عن كل شيء.", worship: "إنزال الحوائج كلها بالله وحده دون سواه." },
-            { id: 70, name: "القَادِرُ", plain: "القادر", meaning: "الذي يقدر على كل شيء، لا يعجزه أمر في الأرض ولا في السماء.", worship: "الاستعانة بقدرة الله عند العجز والضعف." },
-            { id: 71, name: "المُقْتَدِرُ", plain: "المقتدر", meaning: "تامّ القدرة وعظيم السلطان، الذي يظهر قدرته في خلقه وتدبيره.", worship: "التفويض والتسليم لقدرة الله النافذة." },
-            { id: 72, name: "المُقَدِّمُ", plain: "المقدم", meaning: "الذي يقدّم من يشاء من خلقه في الفضل والرتبة والتوفيق بحكمته.", worship: "المبادرة إلى الخيرات وتقديم طاعة الله على كل شيء." },
-            { id: 73, name: "المُؤَخِّرُ", plain: "المؤخر", meaning: "الذي يؤخر من يشاء أو يؤخر الأمور إلى آجالها المحددة بحكمته.", worship: "الصبر والرضا بتوقيت الله وتدبيره." },
-            { id: 74, name: "الأَوَّلُ", plain: "الأول", meaning: "الذي ليس قبله شيء، السابق لكل الموجودات.", worship: "الرجوع إلى الله في بداية كل أمر." },
-            { id: 75, name: "الآخِرُ", plain: "الآخر", meaning: "الذي ليس بعده شيء، الباقي بعد فناء كل الخلق.", worship: "جعل الله غاية المقاصد ونهاية الآمال." },
-            { id: 76, name: "الظَّاهِرُ", plain: "الظاهر", meaning: "العالي فوق كل شيء، الظاهر بآياته وبراهينه الدالة على وجوده وعظمته.", worship: "الاستدلال بآيات الله الظاهرة في الكون." },
-            { id: 77, name: "البَاطِنُ", plain: "الباطن", meaning: "المحتجب عن الأبصار في الدنيا، العالم ببواطن الأمور وخفايا القلوب.", worship: "تزكية القلب والسريرة لله." },
-            { id: 78, name: "الوَالِي", plain: "الوالي", meaning: "المالك للأشياء المتصرف فيها بتدبيره وقضائه.", worship: "الطاعة لأمر الله والتسليم لتدبيره." },
-            { id: 79, name: "المُتَعَالِي", plain: "المتعالي", meaning: "المنزَّه عن صفات المخلوقين، المتعالي بقدرته وعظمته عن كل نقص.", worship: "تنزيه الله وتعظيمه في كل حال." },
-            { id: 80, name: "البَرُّ", plain: "البر", meaning: "العطوف على عباده المحسن إليهم، واسع البر واللطف.", worship: "الإكثار من أعمال البر وبر الوالدين وصلة الرحم." },
-            { id: 81, name: "التَّوَّابُ", plain: "التواب", meaning: "الذي يوفّق عباده للتوبة ثم يتوب عليهم ويقبلها منهم.", worship: "المبادرة إلى التوبة النصوح مهما عظم الذنب." },
-            { id: 82, name: "المُنْتَقِمُ", plain: "المنتقم", meaning: "الذي ينتقم من الطغاة والظالمين بعد إقامة الحجة والإعذار.", worship: "الخوف من الظلم وتفويض الأمر لله عند المظلمة." },
-            { id: 83, name: "العَفُوُّ", plain: "العفو", meaning: "الذي يمحو السيئات ويتجاوز عن الذنوب كأنها لم تكن.", worship: "الدعاء بـ: «اللهم إنك عفو تحب العفو فاعف عني» والعفو عن الناس." },
-            { id: 84, name: "الرَّءُوفُ", plain: "الرءوف", meaning: "شديد الرحمة والرأفة بعباده، اللطيف بهم في تكاليفه وأقداره.", worship: "الرأفة بالضعفاء والرحمة بالمخلوقات." },
-            { id: 85, name: "مَالِكُ المُلْكِ", plain: "مالك الملك", meaning: "المتصرف في ملكه كله بلا منازع، يؤتي الملك من يشاء وينزعه ممن يشاء.", worship: "الزهد فيما في أيدي الناس والرضا بعطاء الله." },
-            { id: 86, name: "ذُو الجَلَالِ وَالإِكْرَامِ", plain: "ذو الجلال والإكرام", meaning: "صاحب العظمة والكبرياء المستحق لأن يُجلَّ ويُعظَّم، وصاحب الفضل والإكرام لأوليائه.", worship: "الإلحاح في الدعاء بهذا الاسم العظيم: «يا ذا الجلال والإكرام»." },
-            { id: 87, name: "المُقْسِطُ", plain: "المقسط", meaning: "العادل في حكمه، المنتصف للمظلوم من الظالم.", worship: "تحري القسط والإنصاف في القول والعمل." },
-            { id: 88, name: "الجَامِعُ", plain: "الجامع", meaning: "الذي يجمع الخلائق ليوم لا ريب فيه، والجامع للكمالات والقلوب.", worship: "الاجتماع على الحق وتأليف القلوب." },
-            { id: 89, name: "الغَنِيُّ", plain: "الغني", meaning: "المستغني بنفسه عن جميع خلقه، وكل الخلق مفتقرون إليه.", worship: "التعفف والغنى بالله عن سؤال الناس." },
-            { id: 90, name: "المُغْنِي", plain: "المغني", meaning: "الذي يغني من يشاء من عباده بفضله وكرمه.", worship: "سؤال الله الغنى بحلاله عن حرامه وبفضله عمن سواه." },
-            { id: 91, name: "المَانِعُ", plain: "المانع", meaning: "الذي يمنع البلاء والضر عن أوليائه، ويمنع العطاء بحكمته.", worship: "الرضا بمنع الله لعلمنا أنه عين العطاء والحكمة." },
-            { id: 92, name: "الضَّارُّ", plain: "الضار", meaning: "المقدِّر للضر والبلاء على من يشاء بحكمته وعدله، ولا يقع ضر إلا بإذنه.", worship: "الاستعاذة بالله من الضر واليقين أن النفع والضر بيده وحده." },
-            { id: 93, name: "النَّافِعُ", plain: "النافع", meaning: "الموصل للنفع والخير إلى من يشاء من خلقه.", worship: "سؤال الله العلم النافع والعمل الصالح ونفع الناس." },
-            { id: 94, name: "النُّورُ", plain: "النور", meaning: "نور السماوات والأرض، الهادي بنوره من يشاء إلى صراطه المستقيم.", worship: "سؤال الله أن يجعل في القلب والسمع والبصر نوراً." },
-            { id: 95, name: "الهَادِي", plain: "الهادي", meaning: "الذي يهدي القلوب إلى الإيمان ويرشد الخلق إلى مصالحهم.", worship: "الدعاء المستمر بالهداية والثبات: «اهدنا الصراط المستقيم»." },
-            { id: 96, name: "البَدِيعُ", plain: "البديع", meaning: "الذي أبدع الخلق وأوجده على غير مثال سابق في غاية الإتقان.", worship: "التأمل في بدائع صنع الله في السماوات والأرض." },
-            { id: 97, name: "البَاقِي", plain: "الباقي", meaning: "الدائم الوجود الذي لا يعتريه فناء ولا تغيّر ولا زوال.", worship: "إيثار الباقيات الصالحات على متاع الدنيا الزائل." },
-            { id: 98, name: "الوَارِثُ", plain: "الوارث", meaning: "الباقي بعد فناء الخلق، الذي ترجع إليه الأملاك كلها.", worship: "الإنفاق في سبيل الله واستشعار أن المال مال الله." },
-            { id: 99, name: "الرَّشِيدُ", plain: "الرشيد", meaning: "الذي أرشد الخلق إلى مصالحهم، وأفعاله كلها سداد وحكمة ورشد.", worship: "سؤال الله الرشد والسداد في القول والعمل." }
+        const DATA_99 = [
+            ["اللهُ","الاسم الأعظم الجامع لصفات الكمال والجلال، المألوه المعبود بحق محبةً وتعظيماً وخضوعاً، الذي تألهه القلوب وتفزع إليه الخلائق في شدائدها.","﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ﴾ [البقرة: ٢٥٥]","إخلاص التوحيد والعبادة لله وحده، والدعاء: «اللهم إني أسألك بأنك أنت الله لا إله إلا أنت»."],
+            ["الرَّحْمَنُ","ذو الرحمة الواسعة العظيمة التي وسعت كل شيء في الوجود، وهو اسم مختص بالله وحده يدل على رحمته الشاملة لجميع خلقه في الدنيا.","﴿الرَّحْمَٰنُ عَلَى الْعَرْشِ اسْتَوَىٰ﴾ [طه: ٥]","حسن الظن بالله وعدم القنوط من رحمته أبداً، والتحلي بالرحمة مع الخلق."],
+            ["الرَّحِيمُ","الموصل رحمته الخاصة بعباده المؤمنين في الدنيا بتوفيقهم للطاعة والثبات، وفي الآخرة بمغفرة ذنوبهم وإدخالهم الجنة.","﴿وَكَانَ بِالْمُؤْمِنِينَ رَحِيمًا﴾ [الأحزاب: ٤٣]","التعرض لنفحات رحمة الله بالإيمان وصلة الرحم، والدعاء: «رب اغفر وارحم وأنت خير الراحمين»."],
+            ["المَلِكُ","المتصرف في ملكه كيف يشاء بلا ممانع ولا منازع، له الملك التام والسلطان المطلق في السماوات والأرض، بيده الأمر والنهي والإعطاء والمنع.","﴿فَتَعَالَى اللَّهُ الْمَلِكُ الْحَقُّ﴾ [طه: ١١٤]","تعظيم أمر الله ونهيه، والبراءة من التعلق بأبواب المخلوقين إلى باب ملك الملوك."],
+            ["القُدُّوسُ","المنزَّه عن كل نقص وعيب وآفة، المطهَّر عن كل ما لا يليق بكماله وجلاله وعظمته، الذي تسبّحه الملائكة وتقدّسه الكائنات.","﴿هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ﴾ [الحشر: ٢٣]","تطهير القلب من الشرك والرياء والحسد، والتسبيح: «سبوح قدوس رب الملائكة والروح»."],
+            ["السَّلَامُ","السالم في ذاته وصفاته وأفعاله من كل عيب ونقص، ومانح السلام والأمان والطمأنينة لعباده المؤمنين في الدنيا والآخرة.","﴿الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ﴾ [الحشر: ٢٣]","أن يسلم المسلمون من لسان العبد ويده، والدعاء: «اللهم أنت السلام ومنك السلام»."],
+            ["المُؤْمِنُ","الذي صدّق رسله بالآيات البينات، ويهب الأمن والأمان لعباده المؤمنين في الدنيا من ظلمه وفي الآخرة من عذابه وفزعه.","﴿الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ﴾ [الحشر: ٢٣]","تحقيق الإيمان الصادق، وأن يكون المسلم مصدر أمان وطمأنينة لمن حوله."],
+            ["المُهَيْمِنُ","الرقيب الحافظ لكل شيء، الشاهد على خلقه، المطلع على خفايا الصدور وما تكنّه الضمائر، القائم على تدبير شؤون الخلائق.","﴿الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ﴾ [الحشر: ٢٣]","استحضار رقابة الله الدائمة في السر والعلن، والاستحياء من اطلاعه على القلب."],
+            ["العَزِيزُ","القوي الغالب الذي لا يُغلب ولا يُقهر، ذو العزة الكاملة: عزة القوة، وعزة الامتناع فلا يناله سوء، وعزة القهر لكل ما سواه.","﴿وَهُوَ الْعَزِيزُ الْحَكِيمُ﴾ [إبراهيم: ٤]","طلب العزة بطاعة الله والتمسك بدينه، وعدم إذلال النفس لمخلوق طمعاً في دنيا."],
+            ["الجَبَّارُ","الذي يجبر كسر القلوب المنكسرة ويغني الفقراء ويشفي المرضى، وهو القهار الذي يدين له كل شيء، والعليّ الأعلى فوق خلقه.","﴿الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ﴾ [الحشر: ٢٣]","الانكسار بين يدي الله ليجبر كسر القلب، وتجنب التجبر على الضعفاء، والدعاء: «اللهم اجبر كسري»."],
+            ["المُتَكَبِّرُ","المتعالي عن صفات الخلق وعن كل نقص وسوء، المنفرد بالعظمة والكبرياء والجلال، الذي يصغر دون عظمته كل عظيم.","﴿الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ﴾ [الحشر: ٢٣]","التواضع التام لله ولعباده، وتطهير النفس من الكبر والغرور واحتقار الناس."],
+            ["الخَالِقُ","الموجد للأشياء من العدم المحض على غير مثال سابق، والمقدّر لها قبل وجودها بحكمته وعلمه، فكل ما في الكون مخلوق له.","﴿هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ﴾ [الحشر: ٢٤]","التفكر في آيات الله في الكون وفي خلق النفس، وإفراد الخالق بالعبادة."],
+            ["البَارِئُ","الذي أخرج الخلق إلى الوجود بريئاً من التفاوت والعيوب والنقص والخلل، وميّز بعضه عن بعض بأبدع نظام وأدق إحكام.","﴿هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ﴾ [الحشر: ٢٤]","تأمل دقة الصنع الإلهي وتناسق الكون، وشكر الله على سلامة الخلقة والعافية."],
+            ["المُصَوِّرُ","الذي صوَّر جميع الموجودات وأعطى كل مخلوق صورته وهيئته الخاصة، وصوّر الإنسان في الأرحام فأحسن صورته.","﴿هُوَ الَّذِي يُصَوِّرُكُمْ فِي الْأَرْحَامِ كَيْفَ يَشَاءُ﴾ [آل عمران: ٦]","شكر الله على حسن الصورة، والدعاء: «اللهم كما حسّنت خَلقي فحسّن خُلقي»."],
+            ["الغَفَّارُ","كثير المغفرة والستر لذنوب عباده مهما عظمت وتكررت إذا تابوا إليه، فيسترها في الدنيا ويتجاوز عن عقوبتها في الآخرة.","﴿رَبُّ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الْعَزِيزُ الْغَفَّارُ﴾ [ص: ٦٦]","المبادرة إلى التوبة والاستغفار باستمرار، وستر عيوب المسلمين وعدم تتبع عوراتهم."],
+            ["القَهَّارُ","الذي قهر جميع المخلوقات بسلطانه وقدرته، وخضعت له الرقاب وذلّت له الجبابرة، فلا يخرج شيء عن قهره ومشيئته.","﴿وَهُوَ الْوَاحِدُ الْقَهَّارُ﴾ [الرعد: ١٦]","كسر هوى النفس ومجاهدتها لتخضع لأمر الله، والالتجاء إليه عند ظلم الظالمين."],
+            ["الوَهَّابُ","كثير العطايا والهبات الجزيلة، الذي يعطي بلا عوض ولا منّ ولا سؤال، يهب الهداية والإيمان والرزق والذرية لمن يشاء.","﴿وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ﴾ [آل عمران: ٨]","سؤال الله من فضله وهباته بإلحاح ويقين، والجود والكرم على الناس."],
+            ["الرَّزَّاقُ","المتكفل بأرزاق جميع المخلوقات في البر والبحر والجو، الموصل إليها أقواتها وما يصلح أبدانها وقلوبها من الإيمان والرزق الحلال.","﴿إِنَّ اللَّهَ هُوَ الرَّزَّاقُ ذُو الْقُوَّةِ الْمَتِينُ﴾ [الذاريات: ٥٨]","صدق التوكل على الله في طلب الرزق، وتحري الحلال الطيب، والقناعة بما قسم الله."],
+            ["الفَتَّاحُ","الذي يفتح أبواب الرحمة والرزق والعلم والهداية المغلقة لعباده، ويفتح بين عباده بالحق والعدل فينصر المظلوم ويحق الحق.","﴿يَفْتَحُ بَيْنَنَا بِالْحَقِّ وَهُوَ الْفَتَّاحُ الْعَلِيمُ﴾ [سبأ: ٢٦]","التوجه إلى الله عند انغلاق الأبواب وتعسّر الأمور، وقول: «اللهم افتح لي أبواب رحمتك»."],
+            ["العَلِيمُ","الذي أحاط علمه بجميع الأشياء ظاهراً وباطناً، ماضياً وحاضراً ومستقبلاً، يعلم خائنة الأعين وما تخفي الصدور.","﴿وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ﴾ [البقرة: ٢٨٢]","مراقبة الله في النيات والخواطر، وطلب العلم النافع، وتفويض الأمر لله في الاستخارة."],
+            ["القَابِضُ","الذي يقبض الأرواح عند الموت، ويقبض الرزق عن بعض عباده لحكمة بالغة ورحمة، ويقبض الصدقات من المتصدقين فينمّيها.","﴿وَاللَّهُ يَقْبِضُ وَيَبْسُطُ وَإِلَيْهِ تُرْجَعُونَ﴾ [البقرة: ٢٤٥]","الصبر والرضا عند ضيق الرزق أو انقباض النفس، وكفّ اليد عن الحرام وأذى الناس."],
+            ["البَاسِطُ","الذي يبسط الرزق والرحمة والسرور والطمأنينة في قلوب عباده بفضله وكرمه، ويبسط يده بالتوبة ليتوب مسيء الليل والنهار.","﴿وَاللَّهُ يَقْبِضُ وَيَبْسُطُ وَإِلَيْهِ تُرْجَعُونَ﴾ [البقرة: ٢٤٥]","شكر الله عند السعة والرخاء، وبسط اليد بالبذل والصدقة والإحسان للناس."],
+            ["الخَافِضُ","الذي يخفض الجبابرة والمتكبرين وأعداء الدين، ويضع من استكبر عن طاعته وأصرّ على الظلم والفساد.","﴿خَافِضَةٌ رَّافِعَةٌ﴾ [الواقعة: ٣]","التواضع وخفض الجناح للمؤمنين والوالدين، والحذر من الكبر والظلم."],
+            ["الرَّافِعُ","الذي يرفع أولياءه بالطاعة والإيمان والعلم والتقوى، فيعلي ذكرهم وقدرهم في الدنيا ويرفع درجاتهم في جنات النعيم.","﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعَلْمَ دَرَجَاتٍ﴾ [المجادلة: ١١]","التحلي بالإيمان والعلم النافع والتواضع لله؛ فمن تواضع لله رفعه."],
+            ["المُعِزُّ","الذي يهب العزة والكرامة والنصر لمن يشاء من عباده بطاعته ونصرة دينه، فالعزة كلها بيده سبحانه.","﴿وَتُعِزُّ مَن تَشَاءُ وَتُذِلُّ مَن تَشَاءُ﴾ [آل عمران: ٢٦]","طلب العزة في رحاب الطاعة والاستقامة، والاعتزاز بالإسلام، وعدم التذلل لأهل الدنيا."],
+            ["المُذِلُّ","الذي يذل من عصاه وتكبر عن أمره وحارب أولياءه، فيسلبه العزة والتوفيق ويُريه ذل المعصية.","﴿وَتُعِزُّ مَن تَشَاءُ وَتُذِلُّ مَن تَشَاءُ ۖ بِيَدِكَ الْخَيْرُ﴾ [آل عمران: ٢٦]","التذلل والخضوع لله وحده في الدعاء والسجود، والاستعاذة بالله من ذل الذنوب."],
+            ["السَّمِيعُ","الذي وسع سمعه جميع الأصوات في كل اللغات على تفنن الحاجات، يسمع دبيب النملة السوداء في الليلة الظلماء، ويجيب دعاء من ناداه.","﴿لَيْسَ كَمِثْلِهِ شَيْءٌ ۖ وَهُوَ السَّمِيعُ الْبَصِيرُ﴾ [الشورى: ١١]","صيانة اللسان عن الغيبة والكذب واللغو لأن الله يسمع كل كلمة، وكثرة مناجاة الله بالدعاء."],
+            ["البَصِيرُ","الذي يرى كل شيء وإن دقّ وصغر، لا يخفى عليه مثقال ذرة في السماوات ولا في الأرض، يبصر أعمال العباد الظاهرة والباطنة.","﴿إِنَّ اللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ﴾ [البقرة: ١١٠]","استحضار رؤية الله في كل لحظة، والحياء منه أن يرانا على معصية، والإخلاص في العمل."],
+            ["الحَكَمُ","الذي إليه الحكم الفصل في الدنيا والآخرة، لا معقّب لحكمه ولا رادّ لقضائه، يحكم بين عباده بالحق والعدل في شرعه وقدره وجزائه.","﴿أَفَغَيْرَ اللَّهِ أَبْتَغِي حَكَمًا﴾ [الأنعام: ١١٤]","التحاكم إلى كتاب الله وسنة رسوله في شؤون الحياة كلها، والرضا بأحكام الله."],
+            ["العَدْلُ","المنزَّه عن الظلم والجور في أحكامه وأفعاله وأقضيته، الذي يضع كل شيء في موضعه اللائق به، ويجازي بالإحسان إحساناً.","﴿وَتَمَّتْ كَلِمَتُ رَبِّكَ صِدْقًا وَعَدْلًا﴾ [الأنعام: ١١٥]","إقامة العدل والإنصاف في النفس والأهل والناس جميعاً، واجتناب الظلم بكل صوره."],
+            ["اللَّطِيفُ","البرّ بعباده، العالم بدقائق الأمور وخفاياها، الذي يوصل إليهم الخير والرزق والفرج من حيث لا يحتسبون، ويرفق بهم في أقداره.","﴿اللَّهُ لَطِيفٌ بِعِبَادِهِ يَرْزُقُ مَن يَشَاءُ﴾ [الشورى: ١٩]","حسن الظن بالله عند اشتداد البلاء لعلمنا بلطفه الخفي، والرفق واللين بالخلق."],
+            ["الخَبِيرُ","العالم ببواطن الأمور وخفاياها وحقائقها ومآلاتها، الذي لا تخفى عليه خافية في السرائر والنيات.","﴿أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ اللَّطِيفُ الْخَبِيرُ﴾ [الملك: ١٤]","الاهتمام بإصلاح الباطن والسريرة كما يُصلح الظاهر، والتسليم لتدبير الله الخبير."],
+            ["الحَلِيمُ","الذي لا يعاجل العصاة بالعقوبة مع كمال قدرته عليهم، بل يمهلهم ويسترهم ويرزقهم لعلهم يتوبون وينيبون إليه.","﴿وَاللَّهُ غَفُورٌ حَلِيمٌ﴾ [البقرة: ٢٢٥]","التحلي بالحلم والأناة وكظم الغيظ عند الغضب، والعفو والصفح عن المسيئين."],
+            ["العَظِيمُ","الذي بلغ المنتهى في العظمة والجلال والكبرياء، فلا أعظم منه ولا أجلّ ولا أكبر، تعظّمه القلوب وتخضع له الكائنات.","﴿وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾ [البقرة: ٢٥٥]","تعظيم الله في القلب، وتعظيم شعائره وأوامره، وترديد «سبحان ربي العظيم» في الركوع بخشوع."],
+            ["الغَفُورُ","الذي يكثر منه الستر على عباده والتجاوز عن سيئاتهم ومحو آثار ذنوبهم مهما بلغت إذا أقبلوا عليه تائبين.","﴿نَبِّئْ عِبَادِي أَنِّي أَنَا الْغَفُورُ الرَّحِيمُ﴾ [الحجر: ٤٩]","كثرة الاستغفار والتوبة الصادقة، والتماس أسباب المغفرة من صلاة وصدقة وعفو عن الناس."],
+            ["الشَّكُورُ","الذي يجازي على العمل القليل بالثواب الجزيل، ويشكر لعباده طاعتهم فيضاعف لهم الحسنات ولا يضيع أجر من أحسن عملاً.","﴿إِنَّ رَبَّنَا لَغَفُورٌ شَكُورٌ﴾ [فاطر: ٣٤]","شكر الله على نعمه بالقلب واللسان والجوارح، وعدم احتقار أي عمل صالح مهما قلّ."],
+            ["العَلِيُّ","الذي علا بذاته وقدره وقهره فوق جميع خلقه، فلا يعلو عليه شيء، وله العلو المطلق: علو الذات فوق عرشه، وعلو القدر، وعلو القهر.","﴿وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾ [البقرة: ٢٥٥]","ترفع المؤمن بهمّته عن سفاسف الأمور، والتواضع لله، وترديد «سبحان ربي الأعلى» في السجود."],
+            ["الكَبِيرُ","الأكبر من كل شيء ذاتاً وقدراً وجلالاً وعظمة، الذي يصغر أمام كبريائه كل ما سواه من العوالم والمخلوقات.","﴿عَالِمُ الْغَيْبِ وَالشَّهَادَةِ الْكَبِيرُ الْمُتَعَالِ﴾ [الرعد: ٩]","استصغار كل ما سوى الله من هموم الدنيا أو جبروت البشر، وتعظيمه بالتكبير «الله أكبر»."],
+            ["الحَفِيظُ","الذي يحفظ السماوات والأرض من الزوال، ويحفظ عباده المؤمنين من المهالك والشرور، ويحفظ عليهم أعمالهم وأقوالهم.","﴿إِنَّ رَبِّي عَلَىٰ كُلِّ شَيْءٍ حَفِيظٌ﴾ [هود: ٥٧]","حفظ أوامر الله وحدوده ليحفظك الله في دينك ونفسك وأهلك، والمداومة على أذكار الصباح والمساء."],
+            ["المُقِيتُ","المقتدر الحفيظ الشاهد على كل شيء، وموصل الأقوات والأرزاق إلى كل مخلوق في البر والبحر، القائم على قوام الأبدان والأرواح.","﴿وَكَانَ اللَّهُ عَلَىٰ كُلِّ شَيْءٍ مُّقِيتًا﴾ [النساء: ٨٥]","الاعتماد على الله في قوام البدن بالغذاء وقوام الروح بالقرآن والذكر، وإطعام الطعام للمحتاجين."],
+            ["الحَسِيبُ","الكافي عباده المؤمنين جميع ما أهمّهم من أمر دينهم ودنياهم، والمحاسب لهم على أعمالهم دقيقها وجليلها يوم القيامة.","﴿وَكَفَىٰ بِاللَّهِ حَسِيبًا﴾ [النساء: ٦]","الاكتفاء بالله والتوكل عليه بقول: «حسبنا الله ونعم الوكيل»، ومحاسبة النفس في الدنيا قبل الآخرة."],
+            ["الجَلِيلُ","الموصوف بصفات الجلال والعظمة والكبرياء والغنى والملك، المستحق للإجلال والتعظيم والتوقير من جميع خلقه.","﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ [الرحمن: ٢٧]","إجلال الله وتوقيره في القلب واللسان، وإكرام ذي الشيبة المسلم وحامل القرآن."],
+            ["الكَرِيمُ","الكثير الخير، الجواد المعطي الذي لا ينفد عطاؤه، يبدأ بالنعم قبل السؤال، ويعفو عند المقدرة، ويكرم أولياءه بأعظم الكرامات.","﴿يَا أَيُّهَا الْإِنسَانُ مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ﴾ [الانفطار: ٦]","سؤال الله الكريم من فضله، والحياء من مقابلته بالمعاصي، والتحلي بالكرم وبذل المعروف."],
+            ["الرَّقِيبُ","المطلع على كل نفس بما كسبت، الحافظ الذي لا يغيب عنه شيء ولا يغفل عن خلقه طرفة عين.","﴿إِنَّ اللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا﴾ [النساء: ١]","مراقبة الله في السر والعلن، واستحضار معيّته وعلمه في كل حركة وسكنة."],
+            ["المُجِيبُ","الذي يجيب دعاء الداعين ويغيث الملهوفين ويكشف السوء عن المضطرين إذا دعوه مخلصين.","﴿إِنَّ رَبِّي قَرِيبٌ مُّجِيبٌ﴾ [هود: ٦١]","الإلحاح في الدعاء مع حضور القلب واليقين بالإجابة، واجتناب موانع الإجابة كأكل الحرام."],
+            ["الوَاسِعُ","الذي وسع غناه ورحمته وعلمه ورزقه ومغفرته كل شيء، فلا حدود لفضله وعطائه.","﴿إِنَّ اللَّهَ وَاسِعٌ عَلِيمٌ﴾ [البقرة: ١١٥]","سعة الصدر والرجاء في فضل الله الواسع، والإنفاق بسخاء دون خوف من الفقر."],
+            ["الحَكِيمُ","الذي يضع كل شيء في موضعه اللائق به، المتقن لصنعه، الذي له الحكمة البالغة في خلقه وأمره وشرعه وقدره، فلا عبث في أفعاله.","﴿وَهُوَ الْحَكِيمُ الْخَبِيرُ﴾ [الأنعام: ١٨]","التسليم لحكمة الله في أقداره وإن خفيت على العقل البشري، وطلب الحكمة ووضع الأمور في مواضعها."],
+            ["الوَدُودُ","المحب لعباده الصالحين المخلصين، والمحبوب في قلوب أوليائه محبة لا يعادلها شيء، المتودد إلى خلقه بالنعم واللطف.","﴿وَهُوَ الْغَفُورُ الْوَدُودُ﴾ [البروج: ١٤]","التقرب إلى الله بالفرائض والنوافل لنيل محبته، والتودد إلى المؤمنين بالمحبة الصادقة والإحسان."],
+            ["المَجِيدُ","واسع المجد والكرم والشرف، عظيم الشأن والصفات، الذي له الكمال المطلق في ذاته وأفعاله وعطائه.","﴿ذُو الْعَرْشِ الْمَجِيدُ﴾ [البروج: ١٥]","تمجيد الله والثناء عليه بما هو أهله في الصلاة والأذكار، والسعي في معالي الأمور والأخلاق."],
+            ["البَاعِثُ","الذي يبعث الخلق من قبورهم أحياءً للحساب والجزاء، ويبعث الرسل لهداية البشر، ويبعث الهمم والإرادة في قلوب العباد.","﴿وَأَنَّ اللَّهَ يَبْعَثُ مَن فِي الْقُبُورِ﴾ [الحج: ٧]","الاستعداد ليوم البعث والنشور بالعمل الصالح والتوبة، وبعث الهمة في طاعة الله ونفع الناس."],
+            ["الشَّهِيدُ","الحاضر المطلع على كل شيء، الذي لا يغيب عنه أمر، الشاهد على عباده بأعمالهم وأقوالهم، والشاهد لنفسه بالوحدانية.","﴿وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ شَهِيدٌ﴾ [المجادلة: ٦]","مراقبة الله في كل عمل، وأداء الشهادة بالحق والعدل ولو على النفس أو الأقربين."],
+            ["الحَقُّ","الثابت الوجود الذي لا ريب فيه، الموجود بذاته، الذي قوله حق ووعده حق ولقاؤه حق وشرعه حق.","﴿ذَٰلِكَ بِأَنَّ اللَّهَ هُوَ الْحَقُّ﴾ [الحج: ٦]","التزام الحق قولاً وعملاً واعتقاداً، ونصرة الحق وأهله، وعدم المداهنة في دين الله."],
+            ["الوَكِيلُ","الكفيل بأرزاق العباد ومصالحهم، القائم بأمور خلقه وتدبيرها، الذي يُفوَّض إليه الأمر كله فيكفي من توكل عليه.","﴿وَتَوَكَّلْ عَلَى اللَّهِ ۚ وَكَفَىٰ بِاللَّهِ وَكِيلًا﴾ [الأحزاب: ٣]","صدق التوكل على الله مع الأخذ بالأسباب المشروعة، وتفويض الأمور كلها إليه بقلب مطمئن."],
+            ["القَوِيُّ","صاحب القوة الكاملة التامة المطلقة الذي لا يعجزه شيء في الأرض ولا في السماء، ولا يلحقه عجز ولا فتور.","﴿إِنَّ اللَّهَ قَوِيٌّ شَدِيدُ الْعِقَابِ﴾ [الأنفال: ٥٢]","الاستعانة بقوة الله والتبرؤ من الحول والقوة بقول: «لا حول ولا قوة إلا بالله»، ونصرة الضعفاء."],
+            ["المَتِينُ","شديد القوة والثبات الذي لا يلحقه ضعف ولا تعب ولا مشقة في أفعاله وتدبيره.","﴿إِنَّ اللَّهَ هُوَ الرَّزَّاقُ ذُو الْقُوَّةِ الْمَتِينُ﴾ [الذاريات: ٥٨]","الثبات على الدين والحق والاستقامة مهما اشتدت الفتن وتقلبت الأحوال."],
+            ["الوَلِيُّ","المتولي لأمور عباده المؤمنين بالنصرة والتأييد والهداية والتوفيق، الذي يخرجهم من الظلمات إلى النور.","﴿اللَّهُ وَلِيُّ الَّذِينَ آمَنُوا يُخْرِجُهُم مِّنَ الظُّلُمَاتِ إِلَى النُّورِ﴾ [البقرة: ٢٥٧]","طلب ولاية الله بالإيمان والتقوى، وموالاة المؤمنين ونصرتهم، والدعاء: «أنت وليي في الدنيا والآخرة»."],
+            ["الحَمِيدُ","المستحق للحمد والثناء والمدح في السراء والضراء وعلى كل حال، المحمود على أسمائه وصفاته وأفعاله ونعمه.","﴿وَهُوَ الْوَلِيُّ الْحَمِيدُ﴾ [الشورى: ٢٨]","الإكثار من الحمد لله في كل نعمة وعند كل ابتلاء، والتحلي بالأخلاق الحميدة."],
+            ["المُحْصِي","الذي أحصى كل شيء بعلمه وعدّه عدّاً، فلا يفوته صغير ولا كبير، يعلم عدد أنفاس الخلائق وأعمالهم وذرات الكون.","﴿لَّقَدْ أَحْصَاهُمْ وَعَدَّهُمْ عَدًّا﴾ [مريم: ٩٤]","الحذر من صغائر الذنوب لأنها محصاة في الكتاب، والإكثار من صالح الأعمال وإن قلّت."],
+            ["المُبْدِئُ","الذي ابتدأ خلق الأشياء وأنشأها من العدم من غير أصل ولا مثال سابق.","﴿إِنَّهُ هُوَ يُبْدِئُ وَيُعِيدُ﴾ [البروج: ١٣]","التأمل في بداية الخلق والقدرة الإلهية الباهرة، وابتداء الأعمال الصالحة بإخلاص."],
+            ["المُعِيدُ","الذي يعيد الخلق بعد الموت والفناء كما بدأهم أول مرة، وهو أهون عليه سبحانه.","﴿قُلِ اللَّهُ يَبْدَأُ الْخَلْقَ ثُمَّ يُعِيدُهُ﴾ [يونس: ٣٤]","اليقين بالبعث واليوم الآخر، والإكثار من التوبة والعودة إلى الله كلما غفل القلب."],
+            ["المُحْيِي","واهب الحياة للأجساد، ومحيي الأرض الميتة بالمطر والنبات، ومحيي القلوب الميتة بنور الإيمان والقرآن.","﴿إِنَّ ذَٰلِكَ لَمُحْيِي الْمَوْتَىٰ ۖ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ﴾ [الروم: ٥٠]","إحياء القلب بالقرآن والذكر والعلم، وسؤال الله حياة القلوب وطيب العيش في طاعته."],
+            ["المُمِيتُ","مقدّر الموت على كل حي، الذي يقبض الأرواح إذا جاء الأجل، لا رادّ لأمره ولا معقّب لحكمه.","﴿هُوَ يُحْيِي وَيُمِيتُ وَإِلَيْهِ تُرْجَعُونَ﴾ [يونس: ٥٦]","تذكر الموت وقصر الأمل، والمبادرة بالتوبة وردّ المظالم والاستعداد للقاء الله."],
+            ["الحَيُّ","ذو الحياة الكاملة الدائمة الأزلية الأبدية التي لا بداية لها ولا نهاية، ولا يعتريها موت ولا سنة ولا نوم، وإليه ترجع حياة كل حي.","﴿وَتَوَكَّلْ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ﴾ [الفرقان: ٥٨]","صدق التوكل على الحي الذي لا يموت، ودعاؤه باسمه الأعظم: «يا حي يا قيوم برحمتك أستغيث»."],
+            ["القَيُّومُ","القائم بنفسه الغني عن جميع خلقه، والمقيم لجميع المخلوقات والمدبر لشؤونها، فلا قيام للسماوات والأرض إلا به.","﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ﴾ [البقرة: ٢٥٥]","الافتقار التام إلى الله في كل نفس وحركة، والاستغاثة برحمته في صلاح الشأن كله."],
+            ["الوَاجِدُ","الغني التام الذي لا يفتقر إلى شيء، ولا يعوزه ولا يفوته أمر أراده، ويجد كل ما يطلبه ويريده.","﴿وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ﴾ [الضحى: ٨]","الاستغناء بالله عن الخلق، واليقين أن من وجد الله فماذا فقد، ومن فقد الله فماذا وجد."],
+            ["المَاجِدُ","عظيم المجد والشرف والكرم والجلال، الذي كمل في ذاته وصفاته وأفعاله وعطائه.","﴿رَحْمَتُ اللَّهِ وَبَرَكَاتُهُ عَلَيْكُمْ أَهْلَ الْبَيْتِ ۚ إِنَّهُ حَمِيدٌ مَّجِيدٌ﴾ [هود: ٧٣]","التخلق بمكارم الأخلاق ومعالي الصفات، وتعظيم الله وتمجيده في كل حين."],
+            ["الوَاحِدُ","المتفرد في ذاته وصفاته وأفعاله وألوهيته، لا شريك له ولا نظير ولا مثيل له سبحانه، المنفرد بالكمال المطلق الذي لم يلد ولم يولد.","﴿وَإِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ ۖ لَّا إِلَٰهَ إِلَّا هُوَ الرَّحْمَٰنُ الرَّحِيمُ﴾ [البقرة: ١٦٣]","إفراد الله بالقصد والمحبة والخوف والرجاء، وتوحيد الوجهة إليه سبحانه في كل عبادة."],
+            ["الصَّمَدُ","السيد الكامل في سؤدده الذي تُقصد إليه الخلائق في جميع حوائجها وكرباتها، وهو الغني عن كل شيء فلا يطعم ولا يحتاج لأحد.","﴿اللَّهُ الصَّمَدُ﴾ [الإخلاص: ٢]","إنزال الحوائج والفاقات كلها بالله وحده دون سواه، وقضاء حوائج الناس قدر الاستطاعة."],
+            ["القَادِرُ","الذي يقدر على كل شيء، لا يعجزه أمر في الأرض ولا في السماء، إذا أراد شيئاً فإنما يقول له كن فيكون.","﴿قُلْ هُوَ الْقَادِرُ عَلَىٰ أَن يَبْعَثَ عَلَيْكُمْ عَذَابًا﴾ [الأنعام: ٦٥]","الاستعانة بقدرة الله عند العجز والضعف، وعدم اليأس من تبدّل الأحوال مهما استعصت."],
+            ["المُقْتَدِرُ","تامّ القدرة وعظيم السلطان، الذي يظهر أثر قدرته البالغة في خلقه وتدبيره ونصر أوليائه.","﴿فِي مَقْعَدِ صِدْقٍ عِندَ مَلِيكٍ مُّقْتَدِرٍ﴾ [القمر: ٥٥]","التفويض والتسليم لقدرة الله النافذة، وعدم الاغترار بالقدرة البشرية المحدودة."],
+            ["المُقَدِّمُ","الذي يقدّم من يشاء من خلقه في الفضل والرتبة والتوفيق والطاعة بحكمته وعدله، ويقدّم الأمور في أوقاتها.","﴿لِمَن شَاءَ مِنكُمْ أَن يَتَقَدَّمَ أَوْ يَتَأَخَّرَ﴾ [المدثر: ٣٧]","المبادرة إلى الخيرات والمسابقة في الطاعات، وتقديم أمر الله ورسوله على هوى النفس."],
+            ["المُؤَخِّرُ","الذي يؤخر من يشاء عن الرتب العالية بعدله، أو يؤخر الأمور والفرج إلى آجالها المحددة بحكمته البالغة.","﴿وَلَٰكِن يُؤَخِّرُهُمْ إِلَىٰ أَجَلٍ مُّسَمًّى﴾ [فاطر: ٤٥]","الصبر الجميل والرضا بتوقيت الله وتدبيره، وتأخير حظوظ النفس الدنيوية أمام حقوق الآخرة."],
+            ["الأَوَّلُ","الذي ليس قبله شيء، السابق لكل الموجودات، الأزلي الذي كان ولا شيء معه.","﴿هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ﴾ [الحديد: ٣]","الرجوع إلى الله والبدء باسمه والاستعانة به في أول كل أمر، وجعله أول محبوب في القلب."],
+            ["الآخِرُ","الذي ليس بعده شيء، الباقي الدائم بعد فناء كل الخلق، الذي تنتهي إليه أمور الخلائق كلها.","﴿هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ﴾ [الحديد: ٣]","جعل الله ورضوانه غاية المقاصد ونهاية الآمال، وعدم التعلق بالدنيا الفانية."],
+            ["الظَّاهِرُ","العالي فوق كل شيء فليس فوقه شيء، والظاهر بآياته وبراهينه وحججه الدالة على وجوده ووحدانيته وعظمته.","﴿هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ﴾ [الحديد: ٣]","الاستدلال بآيات الله الظاهرة في الكون على عظمته، وإظهار شعائر الدين بالحق والحكمة."],
+            ["البَاطِنُ","المحتجب عن الأبصار في الدنيا فلا يراه أحد في الحياة الدنيا، والعالم ببواطن الأمور وخفايا القلوب والأسرار.","﴿هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ﴾ [الحديد: ٣]","تزكية القلب والسريرة لله، وإصلاح العمل الباطن من الإخلاص والخشية والمحبة."],
+            ["الوَالِي","المالك للأشياء كلها، المتصرف فيها بتدبيره وقضائه وأمره، الذي يلي أمور الكون ويدبرها.","﴿وَمَا لَهُم مِّن دُونِهِ مِن وَالٍ﴾ [الرعد: ١١]","الطاعة لأمر الله والتسليم لتدبيره، والقيام بالمسؤولية والأمانة فيما ولاّه الله للعبد."],
+            ["المُتَعَالِي","المنزَّه عن صفات المخلوقين وعن كل نقص، المتعالي بقدرته وعظمته وقهره عن كل ما لا يليق بجلاله.","﴿عَالِمُ الْغَيْبِ وَالشَّهَادَةِ الْكَبِيرُ الْمُتَعَالِ﴾ [الرعد: ٩]","تنزيه الله وتعظيمه في كل حال، والترفع عن الدنايا والآثام."],
+            ["البَرُّ","العطوف على عباده المحسن إليهم، واسع البر واللطف والعطاء، الصادق في وعده، الذي يضاعف الحسنات ويتجاوز عن السيئات.","﴿إِنَّا كُنَّا مِن قَبْلُ نَدْعُوهُ ۖ إِنَّهُ هُوَ الْبَرُّ الرَّحِيمُ﴾ [الطور: ٢٨]","الإكثار من أعمال البر والإحسان، وبر الوالدين وصلة الأرحام، والصدق في القول والعمل."],
+            ["التَّوَّابُ","الذي يوفّق عباده للتوبة ويلهمهم الرجوع إليه، ثم يتوب عليهم ويقبل توبتهم ويمحو خطاياهم مهما تكررت.","﴿إِنَّ اللَّهَ هُوَ التَّوَّابُ الرَّحِيمُ﴾ [التوبة: ١١٨]","المبادرة إلى التوبة النصوح وعدم اليأس مهما عظم الذنب، وقبول عذر من اعتذر إلينا."],
+            ["المُنْتَقِمُ","الذي ينتقم من الطغاة والظالمين والمجرمين بعد إقامة الحجة والإعذار والإمهال، انتقام عدل وحكمة لا ظلم فيه.","﴿إِنَّا مِنَ الْمُجْرِمِينَ مُنتَقِمُونَ﴾ [السجدة: ٢٢]","الخوف من الظلم والبغي، وتفويض الأمر لله عند وقوع المظلمة، وترك الانتقام للنفس."],
+            ["العَفُوُّ","الذي يمحو السيئات ويزيل آثارها من الصحف والقلوب، ويتجاوز عن الذنوب كأنها لم تكن فضلاً منه وكرماً.","﴿وَكَانَ اللَّهُ عَفُوًّا غَفُورًا﴾ [النساء: ٩٩]","الإكثار من الدعاء المأثور: «اللهم إنك عفو تحب العفو فاعف عني»، والعفو والصفح عن الناس."],
+            ["الرَّءُوفُ","شديد الرحمة والرأفة بعباده، اللطيف بهم في تكاليفه وأقداره، الذي يدفع عنهم السوء ويخفف عنهم المشاق.","﴿إِنَّ اللَّهَ بِالنَّاسِ لَرَءُوفٌ رَّحِيمٌ﴾ [البقرة: ١٤٣]","الرأفة بالضعفاء والفقراء والأيتام، والرحمة بالمخلوقات، وشكر الله على تيسير الشريعة."],
+            ["مَالِكُ المُلْكِ","المتصرف في ملكه كله بلا منازع ولا شريك، يؤتي الملك من يشاء وينزعه ممن يشاء، ويعطي ويمنع بحكمته ومشيئته.","﴿قُلِ اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَن تَشَاءُ﴾ [آل عمران: ٢٦]","الزهد فيما في أيدي الناس، والرضا بعطاء الله وقسمته، والاستقامة في كل ما ملّك الله العبد."],
+            ["ذُو الجَلَالِ وَالإِكْرَامِ","صاحب العظمة والكبرياء المستحق لأن يُجلَّ ويُعظَّم ويُهاب، وصاحب الفضل والجود والإكرام لأوليائه وأهل طاعته.","﴿تَبَارَكَ اسْمُ رَبِّكَ ذِي الْجَلَالِ وَالْإِكْرَامِ﴾ [الرحمن: ٧٨]","الإلحاح في الدعاء بهذا الاسم العظيم كما أوصى النبي ﷺ: «ألِظّوا بيا ذا الجلال والإكرام»."],
+            ["المُقْسِطُ","العادل في حكمه وقضائه، المنتصف للمظلوم من الظالم، الذي يرضي المظلوم يوم القيامة حتى يطيب قلبه.","﴿إِنَّ اللَّهَ يُحِبُّ الْمُقْسِطِينَ﴾ [الحجرات: ٩]","تحري القسط والإنصاف في القول والعمل والحكم، وإعطاء كل ذي حق حقه."],
+            ["الجَامِعُ","الذي يجمع الخلائق كلها في صعيد واحد ليوم لا ريب فيه للحساب، والجامع للكمالات كلها، والجامع للقلوب المتآلفة.","﴿رَبَّنَا إِنَّكَ جَامِعُ النَّاسِ لِيَوْمٍ لَّا رَيْبَ فِيهِ﴾ [آل عمران: ٩]","الاجتماع على الحق والاعتصام بحبل الله، والسعي في الإصلاح بين المتخاصمين وتأليف القلوب."],
+            ["الغَنِيُّ","المستغني بنفسه وبكماله عن جميع خلقه، فلا يحتاج إلى طاعتهم ولا ينتفع بعبادتهم، وكل الخلق مفتقرون إليه في كل لحظة.","﴿وَاللَّهُ هُوَ الْغَنِيُّ الْحَمِيدُ﴾ [فاطر: ١٥]","التعفف والغنى بالله عن سؤال الناس، واستشعار الفقر والافتقار التام إلى الله الغني الحميد."],
+            ["المُغْنِي","الذي يغني من يشاء من عباده بفضله وكرمه، فيغني قلوبهم بالقناعة والإيمان، وأبدانهم بالرزق الحلال الطيب.","﴿وَأَنَّهُ هُوَ أَغْنَىٰ وَأَقْنَىٰ﴾ [النجم: ٤٨]","سؤال الله الغنى بحلاله عن حرامه وبفضله عمن سواه، ومواساة الفقراء والمحتاجين."],
+            ["المَانِعُ","الذي يمنع البلاء والضر عن أوليائه، ويمنع العطاء عن بعض عباده بحكمته ورحمته حمايةً لهم من الطغيان أو الهلاك.","﴿وَمَا يُمْسِكْ فَلَا مُرْسِلَ لَهُ مِن بَعْدِهِ﴾ [فاطر: ٢]","الرضا بمنع الله لعلمنا أنه عين العطاء والحكمة، وقول: «اللهم لا مانع لما أعطيت ولا معطي لما منعت»."],
+            ["الضَّارُّ","المقدِّر للضر والبلاء والابتلاء على من يشاء بحكمته وعدله؛ إما تكفيراً للذنوب ورفعاً للدرجات، أو عقوبةً للمعرضين، ولا يقع ضر إلا بإذنه.","﴿وَإِن يَمْسَسْكَ اللَّهُ بِضُرٍّ فَلَا كَاشِفَ لَهُ إِلَّا هُوَ﴾ [يونس: ١٠٧]","الاستعاذة بالله من الضر والشرور، واليقين أن النفع والضر بيد الله وحده فلا يُخاف من مخلوق دونه."],
+            ["النَّافِعُ","الموصل للنفع والخير والبركة إلى من يشاء من خلقه، فلا نفع في دواء ولا سبب إلا بإذن الله ومشيئته.","﴿قُل لَّا أَمْلِكُ لِنَفْسِي نَفْعًا وَلَا ضَرًّا إِلَّا مَا شَاءَ اللَّهُ﴾ [الأعراف: ١٨٨]","سؤال الله العلم النافع والرزق الطيب والعمل المتقبل، والحرص على أن يكون العبد نافعاً لأهله ومجتمعه."],
+            ["النُّورُ","نور السماوات والأرض، الذي أضاء الكون بنوره، وأنار قلوب المؤمنين بالهداية والإيمان والقرآن، وحجابه النور.","﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾ [النور: ٣٥]","سؤال الله أن يجعل في القلب والسمع والبصر نوراً، والاستنارة بكتاب الله وسنة نبيه ﷺ."],
+            ["الهَادِي","الذي يهدي القلوب إلى الإيمان والحق، ويرشد الخلق إلى مصالحهم في معاشهم ومعادهم، ويهدي كل مخلوق لما خُلق له.","﴿وَكَفَىٰ بِرَبِّكَ هَادِيًا وَنَصِيرًا﴾ [الفرقان: ٣١]","الدعاء المستمر بالهداية والثبات في كل ركعة: «اهدنا الصراط المستقيم»، ودلالة الناس على الخير."],
+            ["البَدِيعُ","الذي أبدع الخلق وأوجده على غير مثال سابق في غاية الإتقان والجمال والإحكام، لا نظير له في ذاته ولا في صنعه.","﴿بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ﴾ [البقرة: ١١٧]","التأمل في بدائع صنع الله في السماوات والأرض، وإتقان العمل وإحسانه."],
+            ["البَاقِي","الدائم الوجود الذي لا يعتريه فناء ولا تغيّر ولا زوال، يزول كل شيء ويبقى وجهه الكريم ذو الجلال والإكرام.","﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ [الرحمن: ٢٧]","إيثار الباقيات الصالحات على متاع الدنيا الزائل، وتقديم ما يبقى عند الله على ما يفنى."],
+            ["الوَارِثُ","الباقي الدائم بعد فناء الخلق أجمعين، الذي ترجع إليه الأملاك كلها وتزول ملكية الملاك، فهو مالكها الحقيقي.","﴿وَإِنَّا لَنَحْنُ نُحْيِي وَنُمِيتُ وَنَحْنُ الْوَارِثُونَ﴾ [الحجر: ٢٣]","الإنفاق في سبيل الله واستشعار أن المال مال الله ونحن مستخلفون فيه، والدعاء: «وأنت خير الوارثين»."],
+            ["الرَّشِيدُ","الذي أرشد الخلق إلى مصالحهم، وأفعاله وتدبيراته كلها سداد وحكمة ورشد، يسوق الأمور إلى غاياتها بأقوم طريق.","﴿وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا﴾ [الكهف: ١٠]","سؤال الله الرشد والسداد في القول والعمل، والتأني والتبصر في القرارات والأمور."],
+            ["الصَّبُورُ","الحليم الذي لا يعاجل العصاة بالمؤاخذة والعقوبة مع قدرته التامة عليهم، بل يمهلهم ويسترهم لعلهم يتوبون ويرجعون إلى الحق.","﴿وَاصْبِرْ لِحُكْمِ رَبِّكَ فَإِنَّكَ بِأَعْيُنِنَا﴾ [الطور: ٤٨]","التحلي بالصبر الجميل على طاعة الله، وعن معصيته، وعلى أقداره المؤلمة، وكظم الغيظ والرفق بالناس."]
         ];
 
-        // توزيع الحلقات الأربع: 36 + 27 + 21 + 15 = 99 اسماً
+        const ASMA_ALLAH = DATA_99.map((item, idx) => ({
+            id: idx + 1,
+            name: item[0],
+            plain: item[0].replace(/[\u064B-\u065F]/g, ''),
+            meaning: item[1],
+            quran: item[2],
+            worship: item[3]
+        }));
+
+        // الحلقات الأربع: 36 + 27 + 21 + 15 = 99 اسماً
         const RINGS_CONFIG = [
-            { startIdx: 0,  count: 36, radius: 432, fontSize: 22 }, // الحلقة الخارجية
-            { startIdx: 36, count: 27, radius: 348, fontSize: 21 }, // الحلقة الثانية
-            { startIdx: 63, count: 21, radius: 263, fontSize: 20 }, // الحلقة الثالثة
-            { startIdx: 84, count: 15, radius: 178, fontSize: 19 }  // الحلقة الداخلية
+            { startIdx: 0,  count: 36, radius: 435, fontSize: 21 },
+            { startIdx: 36, count: 27, radius: 352, fontSize: 20 },
+            { startIdx: 63, count: 21, radius: 267, fontSize: 19 },
+            { startIdx: 84, count: 15, radius: 182, fontSize: 17 }
         ];
 
-        let currentIndex = 36; // البدء باسم "العليّ" (رقم 37)
+        let currentIndex = 0;
         let currentPointerAngle = 0;
         let isSpinning = false;
         let soundEnabled = true;
         let audioCtx = null;
+        let arabicVoice = null;
+        let toastTimer = null;
         const itemGeometry = [];
 
-        // تحويل الأرقام إلى عربية هندية
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
         function toArabicDigits(num) {
             const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
             return String(num).replace(/\d/g, d => map[d]);
         }
 
-        // مؤثر صوتي ناعم ومستقل عبر Web Audio API
         function playSoftTick(freq = 520) {
             if (!soundEnabled) return;
             try {
                 if (!audioCtx) {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
                 }
                 if (!audioCtx) return;
                 if (audioCtx.state === 'suspended') audioCtx.resume();
-
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.08);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start();
                 osc.stop(audioCtx.currentTime + 0.085);
+            } catch (e) {}
+        }
+
+        function loadArabicVoice() {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                const voices = window.speechSynthesis.getVoices();
+                if (!voices || !voices.length) return;
+                arabicVoice = voices.find(v => v.lang === 'ar-SA') || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar')) || null;
+            } catch (e) {}
+        }
+        if ('speechSynthesis' in window) {
+            loadArabicVoice();
+            window.speechSynthesis.onvoiceschanged = loadArabicVoice;
+        }
+
+        function speakName(nameText, forceSpeak = false) {
+            if (!soundEnabled && !forceSpeak) return;
+            const btns = [document.getElementById('speak-now-btn'), document.getElementById('modal-speak-btn')].filter(Boolean);
+            if (!('speechSynthesis' in window)) {
+                playSoftTick(600);
+                if (forceSpeak) showToast('متصفحك لا يدعم النطق الصوتي التلقائي.');
+                return;
+            }
+            try {
+                window.speechSynthesis.cancel();
+                loadArabicVoice();
+                const u = new SpeechSynthesisUtterance(nameText);
+                u.lang = arabicVoice ? arabicVoice.lang : 'ar-SA';
+                if (arabicVoice) u.voice = arabicVoice;
+                u.rate = 0.85;
+                u.onstart = () => btns.forEach(b => b.classList.add('speaking-active'));
+                u.onend = () => btns.forEach(b => b.classList.remove('speaking-active'));
+                u.onerror = () => btns.forEach(b => b.classList.remove('speaking-active'));
+                window.speechSynthesis.speak(u);
             } catch (e) {
-                // تجاهل أخطاء الصوت في المتصفحات المقيدة
+                playSoftTick(580);
             }
         }
 
-        // توليد النجوم الخلفية المتلألئة
-        function initStarfield() {
-            const container = document.getElementById('starfield');
-            if (!container) return;
-            const fragment = document.createDocumentFragment();
-            for (let i = 0; i < 65; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                const size = (Math.random() * 2.2 + 1).toFixed(1);
-                star.style.width = size + 'px';
-                star.style.height = size + 'px';
-                star.style.left = (Math.random() * 100).toFixed(2) + '%';
-                star.style.top = (Math.random() * 100).toFixed(2) + '%';
-                star.style.setProperty('--duration', (Math.random() * 4 + 2.5).toFixed(1) + 's');
-                star.style.animationDelay = (Math.random() * 4).toFixed(1) + 's';
-                fragment.appendChild(star);
-            }
-            container.appendChild(fragment);
-        }
-
-        // رسم العجلة الفلكية وتوزيع الأسماء الـ 99
         function buildWheel() {
             const group = document.getElementById('names-ring-group');
             if (!group) return;
             const svgNS = 'http://www.w3.org/2000/svg';
-            const cx = 500;
-            const cy = 500;
-
             RINGS_CONFIG.forEach((ring) => {
-                const angleStep = 360 / ring.count;
-                // زاوية البداية بحيث يقع الاسم 37 (العليّ) في جهة اليسار العلوية تماماً كما في التصميم
-                const startOffset = -90;
-
+                const step = 360 / ring.count;
                 for (let i = 0; i < ring.count; i++) {
-                    const globalIdx = ring.startIdx + i;
-                    const item = ASMA_ALLAH[globalIdx];
+                    const idx = ring.startIdx + i;
+                    const item = ASMA_ALLAH[idx];
                     if (!item) continue;
+                    const angleDeg = -90 + i * step;
+                    const rad = (angleDeg * Math.PI) / 180;
+                    const x = 500 + ring.radius * Math.cos(rad);
+                    const y = 500 + ring.radius * Math.sin(rad);
+                    const norm = ((angleDeg % 360) + 360) % 360;
+                    const rot = (norm > 15 && norm < 165) ? angleDeg - 90 : angleDeg + 90;
 
-                    const angleDeg = startOffset + i * angleStep;
-                    const angleRad = (angleDeg * Math.PI) / 180;
-                    const x = cx + ring.radius * Math.cos(angleRad);
-                    const y = cy + ring.radius * Math.sin(angleRad);
+                    const g = document.createElementNS(svgNS, 'g');
+                    g.setAttribute('class', 'name-node');
 
-                    // توجيه النص ليقرأ بوضوح وبشكل دائري متناسق
-                    let textRotation = angleDeg + 90;
-                    if (angleDeg > 0 && angleDeg < 180) {
-                        textRotation += 180;
-                    }
+                    const hit = document.createElementNS(svgNS, 'circle');
+                    hit.setAttribute('cx', x.toFixed(1));
+                    hit.setAttribute('cy', y.toFixed(1));
+                    hit.setAttribute('r', '26');
+                    hit.setAttribute('fill', 'transparent');
+                    g.appendChild(hit);
 
-                    const nodeG = document.createElementNS(svgNS, 'g');
-                    nodeG.setAttribute('class', 'name-node');
-                    nodeG.setAttribute('data-index', String(globalIdx));
-                    nodeG.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)}) rotate(${textRotation.toFixed(2)})`);
+                    const t = document.createElementNS(svgNS, 'text');
+                    t.setAttribute('x', x.toFixed(1));
+                    t.setAttribute('y', y.toFixed(1));
+                    t.setAttribute('text-anchor', 'middle');
+                    t.setAttribute('dominant-baseline', 'central');
+                    t.setAttribute('font-size', ring.fontSize);
+                    t.setAttribute('transform', `rotate(${rot.toFixed(1)}, ${x.toFixed(1)}, ${y.toFixed(1)})`);
+                    t.textContent = item.name;
+                    g.appendChild(t);
 
-                    // منطقة لمس شفافة لتسهيل النقر باللمس على الجوال
-                    const hitRect = document.createElementNS(svgNS, 'rect');
-                    hitRect.setAttribute('x', '-34');
-                    hitRect.setAttribute('y', '-22');
-                    hitRect.setAttribute('width', '68');
-                    hitRect.setAttribute('height', '44');
-                    hitRect.setAttribute('fill', 'transparent');
-
-                    const textEl = document.createElementNS(svgNS, 'text');
-                    textEl.setAttribute('x', '0');
-                    textEl.setAttribute('y', '6');
-                    textEl.setAttribute('text-anchor', 'middle');
-                    textEl.setAttribute('font-size', String(ring.fontSize));
-                    textEl.textContent = item.name;
-
-                    nodeG.appendChild(hitRect);
-                    nodeG.appendChild(textEl);
-
-                    nodeG.addEventListener('click', () => {
-                        if (!isSpinning) {
-                            selectName(globalIdx, true);
-                        }
-                    });
-
-                    group.appendChild(nodeG);
-
-                    itemGeometry[globalIdx] = {
-                        angleDeg,
-                        radius: ring.radius,
-                        element: nodeG
-                    };
+                    g.addEventListener('click', () => { if (!isSpinning) selectName(idx, true); });
+                    group.appendChild(g);
+                    itemGeometry[idx] = { angleDeg, radius: ring.radius, node: g };
                 }
             });
         }
 
-        // تحديث المؤشر الذهبي والاسم المختار
         function selectName(index, withSound = true, extraSpins = 0) {
             const total = ASMA_ALLAH.length;
-            const normalizedIdx = ((index % total) + total) % total;
-            currentIndex = normalizedIdx;
+            const idx = ((index % total) + total) % total;
+            currentIndex = idx;
+            const item = ASMA_ALLAH[idx];
+            const geom = itemGeometry[idx];
+            if (!item || !geom) return;
 
-            const item = ASMA_ALLAH[normalizedIdx];
-            const geom = itemGeometry[normalizedIdx];
+            itemGeometry.forEach((g, i) => { if (g && g.node) g.node.classList.toggle('active', i === idx); });
 
-            // إزالة التوهج السابق وتفعيل الاسم المختار
-            itemGeometry.forEach((g, idx) => {
-                if (g && g.element) {
-                    if (idx === normalizedIdx) {
-                        g.element.classList.add('active');
-                    } else {
-                        g.element.classList.remove('active');
-                    }
-                }
-            });
+            const delta = ((geom.angleDeg - currentPointerAngle) % 360 + 540) % 360 - 180;
+            currentPointerAngle += delta + extraSpins * 360;
 
-            // توجيه المؤشر الذهبي نحو الاسم المختار وطوله حسب الحلقة
-            if (geom) {
-                const pointer = document.getElementById('golden-pointer');
-                const beam = document.getElementById('pointer-beam');
-                const core = document.getElementById('pointer-core');
-                const tip = document.getElementById('pointer-tip');
+            const tipX = 500 + (geom.radius - 26);
+            document.getElementById('pointer-beam').setAttribute('points', `500,493 ${tipX - 5},500 500,507`);
+            document.getElementById('pointer-core').setAttribute('x2', tipX);
+            document.getElementById('pointer-tip').setAttribute('cx', tipX);
+            document.getElementById('golden-pointer').style.transform = `rotate(${currentPointerAngle}deg)`;
 
-                const targetLength = 500 + (geom.radius - 28);
-                if (beam) beam.setAttribute('points', `500,493 ${targetLength - 5},500 500,507`);
-                if (core) core.setAttribute('x2', String(targetLength));
-                if (tip) tip.setAttribute('cx', String(targetLength));
+            const badge = `${toArabicDigits(item.id)} / ٩٩`;
+            document.getElementById('selected-name-display').textContent = item.name;
+            document.getElementById('selected-number-display').textContent = badge;
+            document.getElementById('selected-meaning').textContent = item.meaning;
 
-                // حساب أقصر زاوية دوران سلسة
-                const targetAngle = geom.angleDeg;
-                let diff = ((targetAngle - (currentPointerAngle % 360)) + 540) % 360 - 180;
-                currentPointerAngle += diff + extraSpins * 360;
+            document.getElementById('modal-name-title').textContent = item.name;
+            document.getElementById('modal-name-badge').textContent = badge;
+            document.getElementById('modal-meaning-full').textContent = item.meaning;
+            document.getElementById('modal-quran-full').textContent = item.quran;
+            document.getElementById('modal-worship-full').textContent = item.worship;
 
-                if (pointer) {
-                    pointer.style.transform = `rotate(${currentPointerAngle.toFixed(2)}deg)`;
-                }
+            if (withSound) {
+                playSoftTick(540);
+                speakName(item.name, false);
             }
-
-            // تحديث النصوص في البطاقة السفلية
-            const nameDisplay = document.getElementById('selected-name-display');
-            const numDisplay = document.getElementById('selected-number-display');
-            const meaningDisplay = document.getElementById('selected-meaning');
-            const worshipDisplay = document.getElementById('selected-worship');
-
-            if (nameDisplay) nameDisplay.textContent = item.name;
-            if (numDisplay) numDisplay.textContent = `${toArabicDigits(item.id)} / ٩٩`;
-            if (meaningDisplay) meaningDisplay.textContent = item.meaning;
-            if (worshipDisplay) worshipDisplay.textContent = item.worship;
-
-            if (withSound) playSoftTick(540);
         }
 
-        // تدوير عشوائي للتدبر
         function spinRandomName() {
             if (isSpinning) return;
             isSpinning = true;
-
             const pointer = document.getElementById('golden-pointer');
-            if (pointer) pointer.classList.add('spinning');
-
-            let randomIdx = Math.floor(Math.random() * ASMA_ALLAH.length);
-            if (randomIdx === currentIndex) {
-                randomIdx = (randomIdx + 17) % ASMA_ALLAH.length;
-            }
-
+            pointer.classList.add('spinning');
+            let r = Math.floor(Math.random() * ASMA_ALLAH.length);
+            if (r === currentIndex) r = (r + 17) % ASMA_ALLAH.length;
             playSoftTick(420);
-            selectName(randomIdx, false, 2);
-
+            selectName(r, false, 2);
             setTimeout(() => {
-                if (pointer) pointer.classList.remove('spinning');
+                pointer.classList.remove('spinning');
                 isSpinning = false;
                 playSoftTick(680);
+                speakName(ASMA_ALLAH[currentIndex].name, false);
             }, 2450);
         }
 
-        // تهيئة جميع التفاعلات والأزرار
-        function initInteractions() {
-            // أزرار السابق والتالي
-            document.getElementById('prev-btn').addEventListener('click', () => {
-                if (!isSpinning) selectName(currentIndex - 1, true);
-            });
-            document.getElementById('next-btn').addEventListener('click', () => {
-                if (!isSpinning) selectName(currentIndex + 1, true);
-            });
+        function initApp() {
+            const sf = document.getElementById('starfield');
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < 60; i++) {
+                const s = document.createElement('div');
+                s.className = 'star';
+                const sz = (Math.random() * 2 + 1).toFixed(1) + 'px';
+                s.style.width = sz; s.style.height = sz;
+                s.style.left = (Math.random() * 100).toFixed(1) + '%';
+                s.style.top = (Math.random() * 100).toFixed(1) + '%';
+                s.style.setProperty('--d', (Math.random() * 4 + 2.5).toFixed(1) + 's');
+                frag.appendChild(s);
+            }
+            sf.appendChild(frag);
 
-            // زر تدبّر والمصحف الشريف في المنتصف
+            buildWheel();
+            selectName(0, false);
+
+            document.getElementById('prev-btn').addEventListener('click', () => { if (!isSpinning) selectName(currentIndex - 1, true); });
+            document.getElementById('next-btn').addEventListener('click', () => { if (!isSpinning) selectName(currentIndex + 1, true); });
+            document.getElementById('speak-now-btn').addEventListener('click', () => speakName(ASMA_ALLAH[currentIndex].name, true));
             document.getElementById('random-btn').addEventListener('click', spinRandomName);
             document.getElementById('center-quran-btn').addEventListener('click', spinRandomName);
 
-            // زر كتم/تفعيل الصوت
             document.getElementById('sound-toggle').addEventListener('click', () => {
                 soundEnabled = !soundEnabled;
                 document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-                if (soundEnabled) playSoftTick(600);
+                document.getElementById('sound-label').textContent = soundEnabled ? 'الصوت: مفعّل' : 'الصوت: مكتوم';
+                if (soundEnabled) { showToast('تم تفعيل النطق الصوتي'); speakName(ASMA_ALLAH[currentIndex].name, false); }
+                else { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); showToast('تم كتم الصوت'); }
             });
 
-            // زر ملء الشاشة الآمن داخل try/catch
-            const fsBtn = document.getElementById('fullscreen-toggle');
-            const fsEnterIcon = document.getElementById('fs-enter-icon');
-            const fsExitIcon = document.getElementById('fs-exit-icon');
+            const deepModal = document.getElementById('deep-meaning-modal');
+            document.getElementById('open-deep-modal-btn').addEventListener('click', () => { playSoftTick(560); deepModal.classList.remove('hidden'); });
+            document.getElementById('close-deep-modal').addEventListener('click', () => deepModal.classList.add('hidden'));
+            deepModal.addEventListener('click', (e) => { if (e.target === deepModal) deepModal.classList.add('hidden'); });
+            document.getElementById('modal-speak-btn').addEventListener('click', () => speakName(ASMA_ALLAH[currentIndex].name, true));
+            document.getElementById('modal-prev-btn').addEventListener('click', () => selectName(currentIndex - 1, true));
+            document.getElementById('modal-next-btn').addEventListener('click', () => selectName(currentIndex + 1, true));
 
-            function updateFullscreenUI() {
-                const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-                fsEnterIcon.classList.toggle('hidden', isFs);
-                fsExitIcon.classList.toggle('hidden', !isFs);
-            }
-
-            fsBtn.addEventListener('click', async () => {
-                playSoftTick(580);
-                try {
-                    const docEl = document.documentElement;
-                    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-                    if (!isFs) {
-                        if (docEl.requestFullscreen) {
-                            await docEl.requestFullscreen();
-                        } else if (docEl.webkitRequestFullscreen) {
-                            await docEl.webkitRequestFullscreen();
-                        } else {
-                            openInstallModal('ios', 'للحصول على وضع ملء الشاشة على آيفون، أضف الصفحة للشاشة الرئيسية:');
-                        }
-                    } else {
-                        if (document.exitFullscreen) {
-                            await document.exitFullscreen();
-                        } else if (document.webkitExitFullscreen) {
-                            await document.webkitExitFullscreen();
-                        }
-                    }
-                } catch (err) {
-                    openInstallModal('ios', 'يمكنك تشغيل التطبيق بملء الشاشة بإضافته إلى الشاشة الرئيسية:');
-                }
+            document.getElementById('copy-reflection-btn').addEventListener('click', () => {
+                const it = ASMA_ALLAH[currentIndex];
+                const txt = `✨ اسم الله: ${it.name} (${toArabicDigits(it.id)} / ٩٩)\n\n١) المعنى الموسّع:\n${it.meaning}\n\n٢) الشاهد القرآني:\n${it.quran}\n\n٣) أثر الإيمان والدعاء به:\n${it.worship}\n\n— تطبيق أسماء الله الحسنى | العلالي للبرمجة`;
+                const ta = document.createElement('textarea');
+                ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); showToast('تم نسخ الاسم ومعناه الموسّع للمشاركة ✓'); } catch (e) {}
+                document.body.removeChild(ta);
             });
 
-            document.addEventListener('fullscreenchange', updateFullscreenUI);
-            document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
-
-            // نافذة البحث السريع
-            const searchModal = document.getElementById('search-modal');
-            const openSearchBtn = document.getElementById('open-search-btn');
-            const closeSearchModal = document.getElementById('close-search-modal');
-            const searchInput = document.getElementById('search-input');
-            const searchResults = document.getElementById('search-results');
-
-            function renderSearchResults(query = '') {
-                const cleanQuery = query.trim().replace(/[\u064B-\u065F]/g, '');
-                const matches = ASMA_ALLAH.map((item, idx) => ({ ...item, idx }))
-                    .filter(item => !cleanQuery || item.plain.includes(cleanQuery) || String(item.id) === cleanQuery || toArabicDigits(item.id) === cleanQuery);
-
-                if (matches.length === 0) {
-                    searchResults.innerHTML = `<div class="p-4 text-xs text-slate-400 text-center">لا توجد نتائج مطابقة</div>`;
-                    return;
-                }
-
-                searchResults.innerHTML = matches.map(m => `
-                    <button type="button" data-idx="${m.idx}"
-                        class="w-full px-4 py-2.5 text-right flex items-center justify-between hover:bg-amber-500/20 transition">
-                        <span class="font-amiri text-lg text-amber-200">${m.name}</span>
-                        <span class="text-xs text-slate-400">${toArabicDigits(m.id)} / ٩٩</span>
-                    </button>
-                `).join('');
-
-                searchResults.querySelectorAll('button').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const chosenIdx = parseInt(btn.getAttribute('data-idx'), 10);
-                        selectName(chosenIdx, true);
-                        searchModal.classList.add('hidden');
-                    });
-                });
-            }
-
-            openSearchBtn.addEventListener('click', () => {
-                playSoftTick(540);
-                searchInput.value = '';
-                renderSearchResults('');
-                searchModal.classList.remove('hidden');
-                setTimeout(() => searchInput.focus(), 50);
-            });
-
-            closeSearchModal.addEventListener('click', () => searchModal.classList.add('hidden'));
-            searchModal.addEventListener('click', (e) => {
-                if (e.target === searchModal) searchModal.classList.add('hidden');
-            });
-            searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
-
-            // نافذة إرشادات التثبيت على الجوال
             const installModal = document.getElementById('install-modal');
-            const installGuideBtn = document.getElementById('install-guide-btn');
-            const closeInstallModal = document.getElementById('close-install-modal');
-            const doneInstallBtn = document.getElementById('done-install-btn');
             const tabAndroid = document.getElementById('tab-android');
             const tabIos = document.getElementById('tab-ios');
             const stepsAndroid = document.getElementById('steps-android');
             const stepsIos = document.getElementById('steps-ios');
             const fsNotice = document.getElementById('fullscreen-notice');
 
-            function switchInstallTab(platform) {
-                if (platform === 'ios') {
-                    tabIos.className = 'py-1.5 px-3 rounded-lg text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/40 transition';
-                    tabAndroid.className = 'py-1.5 px-3 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
-                    stepsIos.classList.remove('hidden');
-                    stepsAndroid.classList.add('hidden');
-                } else {
-                    tabAndroid.className = 'py-1.5 px-3 rounded-lg text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/40 transition';
-                    tabIos.className = 'py-1.5 px-3 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
-                    stepsAndroid.classList.remove('hidden');
-                    stepsIos.classList.add('hidden');
-                }
+            function switchTab(p) {
+                const isIos = p === 'ios';
+                tabIos.className = isIos ? 'py-1.5 px-3 rounded-lg text-xs font-bold bg-[#d4af37]/25 text-[#f5d061] border border-[#d4af37]/45' : 'py-1.5 px-3 rounded-lg text-xs font-bold text-slate-400';
+                tabAndroid.className = !isIos ? 'py-1.5 px-3 rounded-lg text-xs font-bold bg-[#d4af37]/25 text-[#f5d061] border border-[#d4af37]/45' : 'py-1.5 px-3 rounded-lg text-xs font-bold text-slate-400';
+                stepsIos.classList.toggle('hidden', !isIos);
+                stepsAndroid.classList.toggle('hidden', isIos);
             }
-
-            function openInstallModal(defaultPlatform = null, noticeText = '') {
-                playSoftTick(540);
-                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-                switchInstallTab(defaultPlatform || (isIOS ? 'ios' : 'android'));
-                if (noticeText) {
-                    fsNotice.textContent = noticeText;
-                    fsNotice.classList.remove('hidden');
-                } else {
-                    fsNotice.classList.add('hidden');
-                }
+            function openInstall(p = null, msg = '') {
+                switchTab(p || (/iPad|iPhone|iPod/.test(navigator.userAgent) ? 'ios' : 'android'));
+                fsNotice.textContent = msg;
+                fsNotice.classList.toggle('hidden', !msg);
                 installModal.classList.remove('hidden');
             }
+            document.getElementById('install-guide-btn').addEventListener('click', () => openInstall());
+            document.getElementById('close-install-modal').addEventListener('click', () => installModal.classList.add('hidden'));
+            document.getElementById('done-install-btn').addEventListener('click', () => installModal.classList.add('hidden'));
+            tabAndroid.addEventListener('click', () => switchTab('android'));
+            tabIos.addEventListener('click', () => switchTab('ios'));
+            installModal.addEventListener('click', (e) => { if (e.target === installModal) installModal.classList.add('hidden'); });
 
-            installGuideBtn.addEventListener('click', () => openInstallModal());
-            closeInstallModal.addEventListener('click', () => installModal.classList.add('hidden'));
-            doneInstallBtn.addEventListener('click', () => installModal.classList.add('hidden'));
-            tabAndroid.addEventListener('click', () => switchInstallTab('android'));
-            tabIos.addEventListener('click', () => switchInstallTab('ios'));
-            installModal.addEventListener('click', (e) => {
-                if (e.target === installModal) installModal.classList.add('hidden');
+            document.getElementById('fullscreen-toggle').addEventListener('click', async () => {
+                try {
+                    const el = document.documentElement;
+                    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+                    if (!isFs) {
+                        if (el.requestFullscreen) await el.requestFullscreen();
+                        else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+                        else openInstall('ios', 'للتشغيل بملء الشاشة على آيفون، أضف الصفحة للشاشة الرئيسية:');
+                    } else {
+                        if (document.exitFullscreen) await document.exitFullscreen();
+                        else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+                    }
+                } catch (e) { openInstall('ios', 'أضف الصفحة للشاشة الرئيسية لتعمل بملء الشاشة:'); }
+            });
+            document.addEventListener('fullscreenchange', () => {
+                const isFs = !!document.fullscreenElement;
+                document.getElementById('fs-enter-icon').classList.toggle('hidden', isFs);
+                document.getElementById('fs-exit-icon').classList.toggle('hidden', !isFs);
             });
 
-            // توسيع وطي بطاقة الدعاء والتعبد
-            const toggleDetailsBtn = document.getElementById('toggle-details-btn');
-            const extendedBox = document.getElementById('extended-reflection');
-            toggleDetailsBtn.addEventListener('click', () => {
-                const isHidden = extendedBox.classList.contains('hidden');
-                extendedBox.classList.toggle('hidden', !isHidden);
-                toggleDetailsBtn.textContent = isHidden ? 'إخفاء التفاصيل' : 'عرض الدعاء والتعبد';
-            });
+            const searchModal = document.getElementById('search-modal');
+            const searchInput = document.getElementById('search-input');
+            const searchResults = document.getElementById('search-results');
 
-            // دعم السحب باللمس (Swipe) للتنقل بين الأسماء
-            let touchStartX = 0;
-            const wheelContainer = document.getElementById('wheel-container');
-            wheelContainer.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-            }, { passive: true });
-
-            wheelContainer.addEventListener('touchend', (e) => {
-                if (isSpinning) return;
-                const diff = e.changedTouches[0].screenX - touchStartX;
-                if (Math.abs(diff) > 45) {
-                    selectName(diff > 0 ? currentIndex - 1 : currentIndex + 1, true);
+            function renderSearch(q = '') {
+                const clean = q.trim().replace(/[\u064B-\u065F]/g, '');
+                const list = ASMA_ALLAH.map((it, i) => ({ ...it, i })).filter(it =>
+                    !clean || it.plain.includes(clean) || it.meaning.includes(clean) || String(it.id) === clean || toArabicDigits(it.id) === clean
+                );
+                if (!list.length) {
+                    searchResults.innerHTML = `<div class="p-4 text-xs text-slate-400 text-center">لا توجد نتائج مطابقة</div>`;
+                    return;
                 }
-            }, { passive: true });
+                searchResults.innerHTML = list.map(m => `
+                    <button type="button" data-i="${m.i}" class="w-full px-4 py-2.5 text-right flex items-center justify-between hover:bg-[#d4af37]/20 transition">
+                        <div>
+                            <div class="font-amiri text-lg text-[#f5d061]">${m.name}</div>
+                            <div class="text-[11px] text-slate-400 line-clamp-1">${m.meaning}</div>
+                        </div>
+                        <span class="text-xs text-slate-400 shrink-0 mr-2">${toArabicDigits(m.id)} / ٩٩</span>
+                    </button>
+                `).join('');
+                searchResults.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+                    selectName(parseInt(b.getAttribute('data-i'), 10), true);
+                    searchModal.classList.add('hidden');
+                }));
+            }
+            document.getElementById('open-search-btn').addEventListener('click', () => {
+                searchInput.value = ''; renderSearch(''); searchModal.classList.remove('hidden');
+                setTimeout(() => searchInput.focus(), 50);
+            });
+            document.getElementById('close-search-modal').addEventListener('click', () => searchModal.classList.add('hidden'));
+            searchModal.addEventListener('click', (e) => { if (e.target === searchModal) searchModal.classList.add('hidden'); });
+            searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
 
-            // دعم لوحة المفاتيح
+            let tx = 0;
+            const wc = document.getElementById('wheel-container');
+            wc.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+            wc.addEventListener('touchend', (e) => {
+                if (isSpinning) return;
+                const d = e.changedTouches[0].screenX - tx;
+                if (Math.abs(d) > 45) selectName(d > 0 ? currentIndex - 1 : currentIndex + 1, true);
+            }, { passive: true });
             document.addEventListener('keydown', (e) => {
                 if (!searchModal.classList.contains('hidden') || !installModal.classList.contains('hidden')) return;
+                if (e.key === 'Escape' && !deepModal.classList.contains('hidden')) { deepModal.classList.add('hidden'); return; }
                 if (e.key === 'ArrowLeft') selectName(currentIndex + 1, true);
                 if (e.key === 'ArrowRight') selectName(currentIndex - 1, true);
             });
         }
 
-        // التشغيل الفوري عند اكتمال تحميل الصفحة
-        document.addEventListener('DOMContentLoaded', () => {
-            initStarfield();
-            buildWheel();
-            initInteractions();
-            // البدء بالاسم رقم 37 (العَلِيُّ)
-            selectName(36, false);
-        });
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+        else initApp();
     </script>
 </body>
 </html>
